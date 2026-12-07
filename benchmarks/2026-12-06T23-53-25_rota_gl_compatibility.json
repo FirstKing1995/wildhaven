@@ -1,0 +1,88 @@
+{
+  "adapter": "ANGLE (AMD, AMD Radeon R7 200 Series (0x00006613) Direct3D11 vs_5_0 ps_5_0, D3D11-27.20.1034.6)",
+  "andando": {
+    "draw_calls_last": 255.0,
+    "fps_1pct_low": 46.7,
+    "fps_avg": 54.1,
+    "frame_ms_avg": 18.49,
+    "frame_ms_p99": 21.43,
+    "frame_ms_worst": 21.86,
+    "frames": 1623,
+    "frames_over_50ms": 0,
+    "primitives_last": 466384.0
+  },
+  "date": "2026-12-06T23:50:18",
+  "mode": "rota",
+  "parado": {
+    "draw_calls_last": 286.0,
+    "fps_1pct_low": 60.0,
+    "fps_avg": 73.3,
+    "frame_ms_avg": 13.64,
+    "frame_ms_p99": 16.67,
+    "frame_ms_worst": 136.26,
+    "frames": 1465,
+    "frames_over_50ms": 1,
+    "primitives_last": 600504.0
+  },
+  "ram_static_peak_mb": 106.9,
+  "renderer": "gl_compatibility",
+  "resolution": "(1280.0, 720.0)",
+  "spikes_over_40ms": [
+    {
+      "builds_delta": 0,
+      "ms": 136.3,
+      "physics_ms": 0.2,
+      "pos": [
+        640,
+        24,
+        640
+      ],
+      "process_ms": 16.0,
+      "stream_prev_ms": 0.012,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 41.1,
+      "physics_ms": 0.2,
+      "pos": [
+        121,
+        97,
+        121
+      ],
+      "process_ms": 20.3,
+      "stream_prev_ms": 0.162,
+      "unloads_delta": 0
+    }
+  ],
+  "streamer": {
+    "builds": 308,
+    "frame_work_ms": 0.007,
+    "last_build_ms": 1.578,
+    "loading": 0,
+    "max_build_ms": 3.655,
+    "max_data_get_ms": 1.891,
+    "max_frame_work_ms": 5.618,
+    "max_scan_ms": 5.609,
+    "max_unload_ms": 0.809,
+    "queue": 0,
+    "unloads": 113
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 4,
+  "voo": {
+    "distance_m": 8190,
+    "draw_calls_last": 260.0,
+    "fps_1pct_low": 40.0,
+    "fps_avg": 54.0,
+    "frame_ms_avg": 18.53,
+    "frame_ms_p99": 25.0,
+    "frame_ms_worst": 41.08,
+    "frames": 7372,
+    "frames_over_50ms": 0,
+    "primitives_last": 668672.0,
+    "streamer_max_build_ms": 3.655,
+    "streamer_max_frame_work_ms": 5.618
+  },
+  "vram_peak_mb": 86.6
+}

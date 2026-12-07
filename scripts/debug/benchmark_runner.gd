@@ -20,6 +20,8 @@ var _stats := FrameStats.new()
 var _recording := false
 var _mem_peak := 0.0
 var _vram_peak := 0.0
+var _spikes: Array = []
+var _prev_stream := {}
 
 
 func _ready() -> void:
@@ -36,6 +38,16 @@ func _process(delta: float) -> void:
 	_vram_peak = maxf(_vram_peak, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED))
 	if _recording:
 		_stats.add(delta * 1000.0)
+		if delta * 1000.0 > 40.0 and _spikes.size() < 30:
+			var p := _player.global_position
+			_spikes.append({"ms": snappedf(delta * 1000.0, 0.1),
+				"pos": [int(p.x), int(p.y), int(p.z)],
+				"stream_prev_ms": _prev_stream.get("frame_work_ms", 0.0),
+				"builds_delta": _streamer.stats.builds - _prev_stream.get("builds", 0),
+				"unloads_delta": _streamer.stats.unloads - _prev_stream.get("unloads", 0),
+				"process_ms": snappedf(Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0, 0.1),
+				"physics_ms": snappedf(Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0, 0.1)})
+	_prev_stream = _streamer.stats.duplicate()
 
 
 func _run() -> void:
@@ -64,6 +76,7 @@ func _run() -> void:
 	result["ram_static_peak_mb"] = snappedf(_mem_peak / 1048576.0, 0.1)
 	result["vram_peak_mb"] = snappedf(_vram_peak / 1048576.0, 0.1)
 	result["streamer"] = _streamer.stats.duplicate()
+	result["spikes_over_40ms"] = _spikes
 	_write(result)
 	get_tree().quit()
 

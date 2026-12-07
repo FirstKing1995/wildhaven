@@ -20,6 +20,7 @@ var cells: Dictionary = {}          # Vector2i -> CellRuntime
 var _data_cache: Dictionary = {}    # Vector2i -> CellData
 var _pending_load: Dictionary = {}  # Vector2i -> caminho
 var _building: Dictionary = {}      # Vector2i -> CellRuntime ainda montando
+var _exists_cache: Dictionary = {}  # Vector2i -> bool (os dados base nao mudam durante o jogo)
 var _queue: Array = []              # [Vector2i, nivel] ordenado por prioridade
 var _last_scan_cell := Vector2i(-999, -999)
 var _scan_timer := 0.0
@@ -27,11 +28,14 @@ var _initial_done := false
 
 # Estatisticas para o painel F3 e os testes.
 var stats := {"builds": 0, "unloads": 0, "max_build_ms": 0.0, "last_build_ms": 0.0,
-	"queue": 0, "loading": 0, "frame_work_ms": 0.0, "max_frame_work_ms": 0.0}
+	"queue": 0, "loading": 0, "frame_work_ms": 0.0, "max_frame_work_ms": 0.0,
+	"max_scan_ms": 0.0, "max_unload_ms": 0.0, "max_data_get_ms": 0.0}
 
 
 func _ready() -> void:
 	WorldObjectRegistry.load_all()
+	for i in WorldGrid.CELLS_PER_SIDE * WorldGrid.CELLS_PER_SIDE:
+		_cell_exists(WorldGrid.cell_from_index(i))
 	EventBus.placed_object_added.connect(_on_placed_added)
 	EventBus.placed_object_removed.connect(_on_placed_removed)
 
@@ -49,7 +53,9 @@ func _process(delta: float) -> void:
 	if cur != _last_scan_cell or _scan_timer <= 0.0:
 		_last_scan_cell = cur
 		_scan_timer = 0.25
+		var ts := Time.get_ticks_usec()
 		_scan()
+		stats.max_scan_ms = maxf(stats.max_scan_ms, (Time.get_ticks_usec() - ts) / 1000.0)
 	_work(t0)
 	var ms := (Time.get_ticks_usec() - t0) / 1000.0
 	stats.frame_work_ms = ms
@@ -85,7 +91,7 @@ func _scan() -> void:
 	for dz in range(-r, r + 1):
 		for dx in range(-r, r + 1):
 			var c := center + Vector2i(dx, dz)
-			if not WorldGrid.is_inside_world(c) or not ResourceLoader.exists(WorldGrid.cell_file(c)):
+			if not WorldGrid.is_inside_world(c) or not _cell_exists(c):
 				continue
 			var cur := level_of(c)
 			var d := _distance_to_cell(pos, c)
@@ -137,12 +143,16 @@ func _apply(c: Vector2i, want: int, blocking: bool) -> bool:
 		_building.erase(c)
 	if want == CellRuntime.Level.NONE:
 		if cells.has(c):
+			var tu := Time.get_ticks_usec()
 			cells[c].release()
 			cells.erase(c)
 			stats.unloads += 1
+			stats.max_unload_ms = maxf(stats.max_unload_ms, (Time.get_ticks_usec() - tu) / 1000.0)
 			EventBus.cell_unloaded.emit(c)
 		return true
+	var tg := Time.get_ticks_usec()
 	var data := _get_data(c, blocking)
+	stats.max_data_get_ms = maxf(stats.max_data_get_ms, (Time.get_ticks_usec() - tg) / 1000.0)
 	if data == null:
 		return false
 	var t := Time.get_ticks_usec()
@@ -195,6 +205,13 @@ func _get_data(c: Vector2i, blocking: bool) -> CellData:
 	if data != null:
 		_data_cache[c] = data
 	return data
+
+
+## Perguntar ao disco a cada varredura custava ate 5,6 ms (medido em 06/12/2026).
+func _cell_exists(c: Vector2i) -> bool:
+	if not _exists_cache.has(c):
+		_exists_cache[c] = ResourceLoader.exists(WorldGrid.cell_file(c))
+	return _exists_cache[c]
 
 
 func _distance_to_cell(pos: Vector3, c: Vector2i) -> float:
