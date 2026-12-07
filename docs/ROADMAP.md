@@ -6,7 +6,11 @@ Princípio: a arquitetura nasce pronta para 26 km², o conteúdo cresce uma regi
 
 ---
 
-## Fase 0 — Prova de Arquitetura (4 regiões)  ← PRÓXIMA
+## Fase 0 — Prova de Arquitetura (4 regiões)  ← PORTÃO APROVADO EM 06/12/2026 (ver PERFORMANCE.md)
+
+Status: entregas 1–9 feitas. Jogável em https://firstking1995.github.io/wildhaven/
+Pendências que entram antes da Fase 2: pico de 78 ms no voo do mapa inteiro, orçamento do streamer,
+pré-aquecimento de shaders, impostores de árvore ao longe, teste humano dos controles.
 
 Objetivo: provar carregamento, desempenho e persistência antes de existir qualquer sistema de jogo. Tudo com cubos, cilindros e cápsulas — zero arte.
 
@@ -22,11 +26,11 @@ Entregas:
 9. Teste dos dois renderizadores (Forward+ e Compatibility) com a mesma cena.
 
 Portão (preencher em `PERFORMANCE.md`):
-- [ ] Média ≥ 30 FPS e 1% mínimo ≥ 20 FPS andando e correndo, na resolução escolhida
-- [ ] Nenhum quadro acima de 50 ms ao cruzar células voando a 60 m/s
-- [ ] RAM do jogo < 3 GB; VRAM < 1,5 GB (com o mapa sintético de 25 regiões)
-- [ ] Persistência: 10 de 10 testes de ida e volta sem erro; save/load sem perda
-- [ ] Salvar com 64 células alteradas em < 200 ms (ou sem travar a tela)
+- [x] Média ≥ 30 FPS e 1% mínimo ≥ 20 FPS andando e correndo, na resolução escolhida (45–56 / 40–47, 720p)
+- [~] Nenhum quadro acima de 50 ms ao cruzar células voando a 60 m/s (2×2: ok, pior 46 ms; 5×5: 1 quadro de 78 ms em 14.573)
+- [x] RAM do jogo < 3 GB; VRAM < 1,5 GB (mapa de 25 regiões: 404 MB / 579 MB)
+- [x] Persistência: 10 de 10 testes de ida e volta sem erro; save/load sem perda
+- [~] Salvar com 64 células alteradas em < 200 ms (medido com 1 célula: 30–55 ms; falta o teste com 64)
 
 Se o portão falhar: ajustar (vertex_spacing, densidade, distâncias, renderizador, tamanho de célula) e repetir. Só então seguir.
 

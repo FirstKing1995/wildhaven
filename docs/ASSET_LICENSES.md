@@ -8,8 +8,9 @@ Prioridade: CC0 (Poly Haven, Kenney, Quaternius, ambientCG) > CC-BY (exige créd
 
 | Nome | Autor | Origem | Licença | Versão | Data | Restrições | Atribuição |
 |---|---|---|---|---|---|---|---|
-| Godot Engine | Godot contributors | godotengine.org | MIT | 4.7.2-stable | — (a baixar) | Nenhuma | Aviso de licença no jogo/créditos |
-| Terrain3D | Cory Petkovsek, Roope Palmroos e contribuidores | github.com/TokisanGames/Terrain3D | MIT | 1.1.0-stable | — (a baixar) | Nenhuma | Incluir o texto MIT |
+| Godot Engine | Godot contributors | github.com/godotengine/godot/releases (SHA-512 conferido) | MIT | 4.7.2-stable | 06/12/2026 | Nenhuma | Aviso de licença no jogo/créditos |
+| Terrain3D | Cory Petkovsek, Roope Palmroos e contribuidores | github.com/TokisanGames/Terrain3D/releases | MIT | 1.1.0-stable | 06/12/2026 | Nenhuma | Texto MIT em `addons/terrain_3d/LICENSE.txt` |
+| Texturas do terreno (provisórias) | geradas por código (ruído), baseado no exemplo do Terrain3D | — | MIT (exemplo) / próprio | — | 06/12/2026 | Nenhuma | — |
 
 ## Assets (modelos, texturas, sons, músicas, fontes)
 

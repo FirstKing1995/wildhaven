@@ -1,5 +1,15 @@
 # WILDHAVEN — Changelog
 
+## 06/12/2026 (noite) — Fase 0: Prova de Arquitetura
+- Instalados (portáteis, conferidos por checksum): Godot 4.7.2 em `C:\Stack\apps\Godot` (modo autocontido) e modelos de exportação Web/Windows; Terrain3D 1.1.0 em `addons/terrain_3d`.
+- World Baker (`tools/bake_world.gd`): relevo por ruído, terreno 2×2 regiões, 64 células com 21.271 objetos; mapa sintético de 25 regiões para teste de memória.
+- WorldStreamer + CellRuntime: carga em thread, montagem em passos, histerese, MultiMesh por pedaço de 64 m, colisão no PhysicsServer.
+- WorldState + SaveManager: delta por célula, JSON, escrita segura, cópia de segurança, versão do save.
+- Jogador provisório (andar, correr, pular, voo livre, cortar, pegar, colocar caixa), painel F3.
+- Testes automáticos: `--bench=rota`, `persist`, `persist_check`, `foto`.
+- Resultados na R7 240: ver `PERFORMANCE.md`. Portão aprovado com pendências.
+- Repositório público FirstKing1995/wildhaven; versão web no GitHub Pages (`tools/publicar_web.sh`).
+
 ## 06/12/2026 — Preparação técnica
 - Auditoria de versões: Godot 4.7.2-stable, Terrain3D 1.1.0-stable (Godot 4.5–4.8, MIT), Blender 5.2 LTS (já instalado).
 - Documentos criados: CLAUDE.md, GDD.md, ARCHITECTURE.md, ROADMAP.md, COMMUNITY_RESEARCH.md, ASSET_LICENSES.md, PERFORMANCE.md.

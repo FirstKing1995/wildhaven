@@ -1,6 +1,6 @@
 # WILDHAVEN — Arquitetura técnica
 
-Versão 0.1 (proposta) — 06/12/2026. **Status: aguardando aprovação do usuário.**
+Versão 0.2 — 06/12/2026. **Status: Fase 0 implementada e medida; aguardando o teste do usuário.**
 Tudo marcado com **[PROVAR]** é hipótese e só vira decisão depois da Prova de Arquitetura (Fase 0 do roadmap).
 
 ---
@@ -157,6 +157,17 @@ Ferramentas de terreno com licença não comercial (versões grátis de Gaea, Wo
 | 6 | Escopo grande para 1 pessoa + IA | Alta | Alto | Roadmap com portões; nada de sistema novo sem o anterior validado |
 | 7 | Plugin parar de ser mantido | Baixa | Médio | MIT, código aberto, versão travada |
 | 8 | Assets sem licença comercial | Média | Alto | ASSET_LICENSES.md obrigatório, CC0 primeiro |
+
+## 7.1 Descobertas da Fase 0 (06/12/2026)
+
+- **Terrain3D carrega e descarrega regiões em jogo:** a API 1.1.0 tem `Terrain3DData.load_region()` e `remove_region()` (lista completa em `docs/terrain3d_api_1.1.0.txt`). O risco 2 cai. Mesmo assim, o mapa inteiro carregado custou só 404 MB de RAM e 579 MB de VRAM, então o Plano A (tudo carregado) continua valendo.
+- **`region_size` só vale depois que o Terrain3D entra na árvore de cena:** usar `change_region_size()` depois do `add_child`.
+- **Trocar `data_directory` de um Terrain3D já carregado derruba o jogo** (erro dentro do plugin). Para trocar de mapa: criar um nó novo já com a pasta certa.
+- **Autoshader:** o "overlay" cobre o chão plano e a "base" aparece nas encostas. Configuração atual: base = rocha (1), overlay = grama (0).
+- **Montar uma célula de uma vez leva 4–12 ms** na i5-4440. Por isso `CellRuntime.build_until()` monta em passos (1 pedaço de 64 m por vez, colisão em lotes de 64).
+- **Colisão direto no PhysicsServer** (um corpo por célula, formas compartilhadas por tipo) funcionou bem: 10/10 nos testes de ida e volta.
+- **Web:** Godot 4.7.2 exporta para navegador sem threads e com GDExtension (o Terrain3D tem `.wasm` próprio). Roda no GitHub Pages com Compatibility.
+- **Godot em modo autocontido:** o arquivo `._sc_` ao lado do executável faz o Godot guardar configurações e modelos de exportação em `C:\Stack\apps\Godot\editor_data`, e não no AppData.
 
 ## 8. O que mudou em relação ao documento-mestre (e por quê)
 

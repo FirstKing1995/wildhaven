@@ -24,7 +24,7 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	for a in args:
 		if a.begins_with("--terrain-dir="):
-			terrain.data_directory = a.get_slice("=", 1)
+			_replace_terrain(a.get_slice("=", 1))
 	terrain.clipmap_target = player
 	terrain.collision_target = player
 	$Sol.rotation_degrees = Vector3(-48.0, 35.0, 0.0)
@@ -57,6 +57,22 @@ func _ready() -> void:
 		runner.mode = bench
 		runner.main = self
 		add_child(runner)
+
+
+## Trocar data_directory de um Terrain3D que ja carregou derruba o jogo (Terrain3D 1.1.0,
+## testado em 06/12/2026). Por isso criamos um no novo ja apontando para a outra pasta.
+func _replace_terrain(dir: String) -> void:
+	var old := terrain
+	var fresh := Terrain3D.new()
+	fresh.free_editor_textures = false
+	fresh.data_directory = dir
+	var idx := old.get_index()
+	remove_child(old)
+	old.free()
+	fresh.name = "Terrain3D"
+	add_child(fresh)
+	move_child(fresh, idx)
+	terrain = fresh
 
 
 func _put_on_ground() -> void:

@@ -27,7 +27,9 @@ var autopilot: bool = false   # usado pelos testes automaticos
 
 func _ready() -> void:
 	add_to_group(&"persist_player")
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	# No navegador o mouse so pode ser preso depois de um clique do jogador.
+	if not OS.has_feature("web"):
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _unhandled_input(event: InputEvent) -> void:

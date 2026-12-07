@@ -65,6 +65,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _process(delta: float) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and _hint.text == "":
+		_hint.text = "Clique na tela para jogar"
+	elif Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and _hint.text == "Clique na tela para jogar":
+		_hint.text = ""
 	_worst_ms = maxf(_worst_ms, delta * 1000.0)
 	_worst_reset -= delta
 	if _notice_time > 0.0:
