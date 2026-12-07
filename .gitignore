@@ -4,3 +4,4 @@
 /benchmarks/*.png
 /build/
 /world/terrain/data_full/
+benchmarks/*.import
