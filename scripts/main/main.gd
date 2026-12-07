@@ -21,6 +21,7 @@ var _ready_to_play := false
 func _ready() -> void:
 	InputSetup.ensure_actions()
 	get_tree().set_auto_accept_quit(false)
+	var loading := _show_loading()
 	var args := OS.get_cmdline_user_args()
 	for a in args:
 		if a.begins_with("--terrain-dir="):
@@ -50,6 +51,11 @@ func _ready() -> void:
 	streamer.force_load_now()
 	player.set_physics_process(true)
 	_ready_to_play = true
+	# A cena continua sendo desenhada atras da tela de carregamento: os shaders compilam
+	# aqui (pico de ~130 ms medido na R7 240) e nao no primeiro segundo de jogo.
+	for k in 30:
+		await get_tree().process_frame
+	loading.queue_free()
 
 	if bench != "":
 		var runner := BenchmarkRunner.new()
@@ -57,6 +63,24 @@ func _ready() -> void:
 		runner.mode = bench
 		runner.main = self
 		add_child(runner)
+
+
+func _show_loading() -> CanvasLayer:
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	var bg := ColorRect.new()
+	bg.color = Color(0.06, 0.07, 0.06)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var label := Label.new()
+	label.text = "WILDHAVEN\nCarregando o mundo..."
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override(&"font_size", 28)
+	label.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.add_child(label)
+	layer.add_child(bg)
+	add_child(layer)
+	return layer
 
 
 ## Trocar data_directory de um Terrain3D que ja carregou derruba o jogo (Terrain3D 1.1.0,

@@ -1,0 +1,88 @@
+{
+  "adapter": "AMD Radeon R7 200 Series",
+  "andando": {
+    "draw_calls_last": 212.0,
+    "fps_1pct_low": 40.0,
+    "fps_avg": 45.6,
+    "frame_ms_avg": 21.91,
+    "frame_ms_p99": 25.0,
+    "frame_ms_worst": 25.23,
+    "frames": 1370,
+    "frames_over_50ms": 0,
+    "primitives_last": 496288.0
+  },
+  "date": "2026-12-07T00:00:12",
+  "mode": "rota",
+  "parado": {
+    "draw_calls_last": 250.0,
+    "fps_1pct_low": 49.1,
+    "fps_avg": 56.3,
+    "frame_ms_avg": 17.75,
+    "frame_ms_p99": 20.37,
+    "frame_ms_worst": 141.03,
+    "frames": 1126,
+    "frames_over_50ms": 1,
+    "primitives_last": 643056.0
+  },
+  "ram_static_peak_mb": 127.6,
+  "renderer": "forward_plus",
+  "resolution": "(1280.0, 720.0)",
+  "spikes_over_40ms": [
+    {
+      "builds_delta": 0,
+      "ms": 141.0,
+      "physics_ms": 0.1,
+      "pos": [
+        640,
+        24,
+        640
+      ],
+      "process_ms": 20.1,
+      "stream_prev_ms": 0.455,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 84.1,
+      "physics_ms": 0.3,
+      "pos": [
+        123,
+        97,
+        123
+      ],
+      "process_ms": 22.6,
+      "stream_prev_ms": 0.373,
+      "unloads_delta": 0
+    }
+  ],
+  "streamer": {
+    "builds": 468,
+    "frame_work_ms": 0.006,
+    "last_build_ms": 3.524,
+    "loading": 0,
+    "max_build_ms": 5.223,
+    "max_data_get_ms": 1.384,
+    "max_frame_work_ms": 6.414,
+    "max_scan_ms": 0.68,
+    "max_unload_ms": 0.007,
+    "queue": 0,
+    "unloads": 4
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 4,
+  "voo": {
+    "distance_m": 8190,
+    "draw_calls_last": 225.0,
+    "fps_1pct_low": 32.7,
+    "fps_avg": 45.0,
+    "frame_ms_avg": 22.23,
+    "frame_ms_p99": 30.56,
+    "frame_ms_worst": 84.1,
+    "frames": 6145,
+    "frames_over_50ms": 1,
+    "primitives_last": 729600.0,
+    "streamer_max_build_ms": 5.223,
+    "streamer_max_frame_work_ms": 6.414
+  },
+  "vram_peak_mb": 262.9
+}

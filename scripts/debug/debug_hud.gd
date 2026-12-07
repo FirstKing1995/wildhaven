@@ -86,7 +86,7 @@ func _process(delta: float) -> void:
 		"FPS %d   pior quadro (5 s) %.1f ms" % [Engine.get_frames_per_second(), _worst_ms],
 		"Renderizador: %s | %s" % [RenderingServer.get_current_rendering_method(), RenderingServer.get_video_adapter_name()],
 		"Posicao %.0f, %.0f, %.0f   celula %s   %s" % [p.x, p.y, p.z, WorldGrid.cell_of(p), "VOO" if player.flying else "a pe"],
-		"Celulas: %d completas + %d visuais | fila %d | lendo %d" % [lv.x, lv.y, s.queue, s.loading],
+		"Celulas: %d completas + %d visuais + %d distantes | fila %d | lendo %d" % [lv.x, lv.y, lv.z, s.queue, s.loading],
 		"Objetos vivos: %d | montagens %d (pior %.1f ms) | descargas %d" % [streamer.count_live_objects(), s.builds, s.max_build_ms, s.unloads],
 		"Draw calls %d | objetos no quadro %d | triangulos %dk" % [
 			Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),

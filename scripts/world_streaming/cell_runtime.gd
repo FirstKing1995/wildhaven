@@ -4,7 +4,7 @@ extends Node3D
 ## cria a colisao direto no PhysicsServer (sem um no por arvore) e mostra os objetos
 ## colocados pelo jogador. Nao guarda estado de jogo: le CellData + WorldState.
 
-enum Level { NONE, VISUAL, FULL }
+enum Level { NONE, FAR, VISUAL, FULL }
 
 const LAYER_WORLD := 1 << 0
 const LAYER_INTERACT := 1 << 2
@@ -54,6 +54,10 @@ func build() -> void:
 ## Monta em passos pequenos ate o prazo (em microssegundos). Devolve true quando terminou.
 ## Passos: 16 pedacos visuais, depois colisao em lotes, depois objetos colocados.
 func build_until(deadline_usec: int) -> bool:
+	if level == Level.FAR:
+		_build_distant()
+		_count_live()
+		return true
 	var chunks := WorldGrid.CHUNKS_PER_SIDE * WorldGrid.CHUNKS_PER_SIDE
 	while Time.get_ticks_usec() < deadline_usec:
 		if _step < chunks:
@@ -82,8 +86,35 @@ func current_type(local: int) -> int:
 	return WorldState.type_override(cell, local, data.types[local])
 
 
+## Celula distante: uma MultiMesh por tipo para a celula inteira, so tipos visible_distant.
+func _build_distant() -> void:
+	for n: Node in _chunk_nodes.get(-1, []):
+		n.queue_free()
+	var by_type: Dictionary = {}
+	for i in data.count():
+		var t := current_type(i)
+		if t < 0:
+			continue
+		var ot := WorldObjectRegistry.get_type(t)
+		if ot == null or not ot.visible_distant:
+			continue
+		var s := data.scales[i]
+		if not by_type.has(t):
+			by_type[t] = []
+		by_type[t].append(Transform3D(Basis(Vector3.UP, data.yaws[i]).scaled(Vector3(s, s, s)),
+			data.positions[i] + Vector3(0.0, ot.mesh_offset_y * s, 0.0)))
+	var nodes: Array = []
+	for t: int in by_type:
+		nodes.append(_make_mmi(WorldObjectRegistry.get_type(t).mesh_far, by_type[t], 0.0, 0.0, false))
+	_chunk_nodes[-1] = nodes
+
+
 ## Reaplica um objeto que mudou (cortado, coletado).
 func refresh_object(local: int) -> void:
+	if level == Level.FAR:
+		_build_distant()
+		_count_live()
+		return
 	_build_chunk(_chunk_of[local])
 	if level == Level.FULL and _solid_body.is_valid():
 		if _shape_of_local.has(local):

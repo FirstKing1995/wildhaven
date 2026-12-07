@@ -85,7 +85,6 @@ func _run() -> void:
 
 func _route() -> Dictionary:
 	var out := {}
-	var shot_done := false
 	# 1) Parado, girando a camera.
 	_begin()
 	var t := 0.0
@@ -94,10 +93,10 @@ func _route() -> Dictionary:
 		t += dt
 		_player.rotate_y(deg_to_rad(18.0) * dt)
 		_ground(_player, 1.7)
-		if not shot_done and t > 3.0:
-			shot_done = true
-			_screenshot("parado")
 	out["parado"] = _end()
+	# Captura fora da medicao: ler a imagem da GPU trava ~100 ms e sujava o resultado.
+	_screenshot("parado")
+	await _settle()
 	# 2) Andando/correndo a 6 m/s.
 	_begin()
 	t = 0.0
@@ -117,6 +116,7 @@ func _route() -> Dictionary:
 	_player.global_position = Vector3(points[0].x, _player.global_position.y, points[0].z)
 	_ground(_player, 30.0)
 	_streamer.force_load_now()
+	await _settle()
 	_streamer.stats.max_frame_work_ms = 0.0
 	_streamer.stats.max_build_ms = 0.0
 	_begin()
@@ -148,6 +148,9 @@ func _ground(p: Node3D, above: float) -> void:
 # --- Persistencia ---
 
 func _persist() -> Dictionary:
+	# Encurta a floresta distante para a celula de teste descarregar de verdade a 1,8 km.
+	_streamer.far_enter = 600.0
+	_streamer.far_exit = 700.0
 	var home := WorldGrid.cell_center(PROBE_CELL)
 	await _go_to(home)
 	var rt: CellRuntime = _streamer.cells.get(PROBE_CELL)
@@ -254,6 +257,12 @@ func _wait_streaming_idle() -> void:
 		guard += 1
 		if _streamer.stats.queue == 0 and _streamer.stats.loading == 0 and guard > 5:
 			return
+
+
+## Alguns quadros sem medir depois de acoes do proprio teste (captura, teletransporte).
+func _settle() -> void:
+	for k in 10:
+		await get_tree().process_frame
 
 
 func _wait_seconds(s: float) -> void:

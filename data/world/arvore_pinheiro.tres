@@ -35,6 +35,7 @@ near_end = 120.0
 far_end = 640.0
 cast_shadows_near = true
 cast_shadows_far = false
+visible_distant = true
 has_collision = true
 blocks_movement = true
 collision_radius = 0.6

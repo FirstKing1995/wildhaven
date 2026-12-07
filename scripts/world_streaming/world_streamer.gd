@@ -13,6 +13,9 @@ signal initial_load_finished
 @export var full_exit: float = 256.0
 @export var visual_enter: float = 448.0
 @export var visual_exit: float = 512.0
+## Floresta distante (so arvores simples). 0 desliga.
+@export var far_enter: float = 2000.0
+@export var far_exit: float = 2200.0
 @export var frame_budget_ms: float = 2.0
 @export var interact_reach: float = 4.0
 
@@ -86,7 +89,7 @@ func level_of(cell: Vector2i) -> int:
 func _scan() -> void:
 	var pos := target.global_position
 	var center := WorldGrid.cell_of(pos)
-	var r := int(ceil(visual_exit / WorldGrid.CELL_SIZE)) + 1
+	var r := int(ceil(maxf(visual_exit, far_exit) / WorldGrid.CELL_SIZE)) + 1
 	var wanted: Dictionary = {}
 	for dz in range(-r, r + 1):
 		for dx in range(-r, r + 1):
@@ -100,6 +103,8 @@ func _scan() -> void:
 				want = CellRuntime.Level.FULL
 			elif d < visual_enter or (cur >= CellRuntime.Level.VISUAL and d < visual_exit):
 				want = CellRuntime.Level.VISUAL
+			elif d < far_enter or (cur >= CellRuntime.Level.FAR and d < far_exit):
+				want = CellRuntime.Level.FAR
 			if want != cur:
 				wanted[c] = want
 	# Celulas carregadas fora do quadrado de busca: descarregar.
@@ -300,15 +305,17 @@ func reload_all() -> void:
 
 # --- Numeros para o painel ---
 
-func count_levels() -> Vector2i:
-	var full := 0
-	var visual := 0
+func count_levels() -> Vector3i:
+	var out := Vector3i.ZERO
 	for c: Vector2i in cells:
-		if cells[c].level == CellRuntime.Level.FULL:
-			full += 1
-		else:
-			visual += 1
-	return Vector2i(full, visual)
+		match cells[c].level:
+			CellRuntime.Level.FULL:
+				out.x += 1
+			CellRuntime.Level.VISUAL:
+				out.y += 1
+			CellRuntime.Level.FAR:
+				out.z += 1
+	return out
 
 
 func count_live_objects() -> int:

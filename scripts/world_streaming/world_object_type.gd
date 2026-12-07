@@ -17,6 +17,8 @@ enum Interaction { NONE, CUT, PICK_UP }
 @export var far_end: float = 640.0
 @export var cast_shadows_near: bool = true
 @export var cast_shadows_far: bool = false
+## Aparece nas celulas distantes (nivel FAR), com mesh_far e sem sombra. So arvores.
+@export var visible_distant: bool = false
 @export_group("Colisao")
 @export var has_collision: bool = true
 ## Se falso, a mira acerta mas o jogador atravessa (arbustos).

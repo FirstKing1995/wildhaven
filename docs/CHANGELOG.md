@@ -1,5 +1,13 @@
 # WILDHAVEN — Changelog
 
+## 07/12/2026 (madrugada) — Fase 0: ajustes
+- Floresta distante: terceiro nível de célula (FAR) com só as árvores simples até ~2 km.
+- Tela de carregamento: shaders compilam atrás dela.
+- Streamer: cache de quais células existem (varredura de 5,6 ms para 0,7 ms).
+- Teste de rota: captura e teletransporte fora da medição; log de picos acima de 40 ms.
+- No navegador o mouse só é preso depois do clique ("Clique na tela para jogar").
+- Versão Windows publicada como release v0.0.1-fase0.
+
 ## 06/12/2026 (noite) — Fase 0: Prova de Arquitetura
 - Instalados (portáteis, conferidos por checksum): Godot 4.7.2 em `C:\Stack\apps\Godot` (modo autocontido) e modelos de exportação Web/Windows; Terrain3D 1.1.0 em `addons/terrain_3d`.
 - World Baker (`tools/bake_world.gd`): relevo por ruído, terreno 2×2 regiões, 64 células com 21.271 objetos; mapa sintético de 25 regiões para teste de memória.

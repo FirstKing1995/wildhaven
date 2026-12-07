@@ -41,6 +41,16 @@ Cena: cones de 12 m com 24 lados (≈ 600 triângulos, mais pesado que uma árvo
 | 06/12/2026 | 5×5 regiões | Forward+ (Vulkan) | 1280×720 | andando | 45,5 | 40,5 | 25,0 ms | 0 | | |
 | 06/12/2026 | 5×5 regiões | Forward+ (Vulkan) | 1280×720 | voo 22,1 km | 39,5 | 32,6 | **77,8 ms** | **1 de 14.573** | | |
 
+| **07/12/2026 (2ª rodada)** | 2×2 + floresta distante | Forward+ | 1280×720 | parado | 56,6 | 49,1 | 20,4 ms | 0 | 128 MB | 263 MB |
+| 07/12/2026 | 2×2 + floresta distante | Forward+ | 1280×720 | andando | 45,6 | 40,0 | 25,0 ms | 0 | | |
+| 07/12/2026 | 2×2 + floresta distante | Forward+ | 1280×720 | voo 8,2 km | 44,7 | 32,7 | 31,1 ms | 0 | | |
+| 07/12/2026 | 2×2 + floresta distante | Compatibility | 1280×720 | parado | 70,6 | 60,0 | 17,0 ms | 0 | 110 MB | 91 MB |
+| 07/12/2026 | 2×2 + floresta distante | Compatibility | 1280×720 | andando | 52,6 | 45,0 | 22,5 ms | 0 | | |
+| 07/12/2026 | 2×2 + floresta distante | Compatibility | 1280×720 | voo 8,2 km | 53,0 | 38,8 | 30,4 ms | 0 | | |
+| 07/12/2026 | 5×5 + floresta distante | Forward+ | 1280×720 | voo 22,1 km | 39,3 | 32,3 | 33,3 ms | 0 | 408 MB | 580 MB |
+
+**Sobre os picos da 1ª rodada:** o de ~140 ms no início vinha da própria captura de tela do teste (ler a imagem da GPU trava) e o de 78–92 ms vinha do teletransporte do teste antes do voo. Na 2ª rodada o teste espera 10 quadros depois dessas ações e **nenhum quadro passou de 50 ms**. O pico real de compilação de shaders agora acontece atrás da tela de carregamento.
+
 \* RAM = memória estática do Godot (`MEMORY_STATIC`), não o processo inteiro. O processo real é maior (driver, executável); medir pelo Gerenciador de Tarefas numa próxima rodada.
 \** Pico único nos primeiros segundos: compilação de shaders. Não acontece durante o jogo; resolver com pré-aquecimento de shaders antes de esconder a tela de carregamento.
 
@@ -49,7 +59,8 @@ Cena: cones de 12 m com 24 lados (≈ 600 triângulos, mais pesado que uma árvo
 |---|---|---|
 | Montagem de uma célula inteira, de uma vez | 4–12 ms | por isso foi dividida em passos |
 | Maior passo de montagem (após dividir) | 3,7 ms | meta 2 ms; aceitável por enquanto |
-| Maior trabalho do streamer num quadro | 5,6–9,3 ms | passa do orçamento de 2 ms; investigar (provável: descarregar várias células de uma vez) |
+| Varredura de células | 5,6 ms → 0,7 ms | causa: perguntar ao disco se cada arquivo existe; corrigido com cache (07/12) |
+| Maior trabalho do streamer num quadro | 5–6 ms | ainda acima dos 2 ms; vem de um passo de montagem (um pedaço de 64 m ou uma célula distante inteira). Próximo passo: montar a MultiMesh por buffer em vez de instância por instância |
 | Células carregadas em volta do jogador | 9 completas + 12 visuais | |
 | Save de 1 célula alterada + jogador | 30–55 ms (com cópia de segurança) | dentro da meta |
 
@@ -61,11 +72,11 @@ Cena: cones de 12 m com 24 lados (≈ 600 triângulos, mais pesado que uma árvo
 
 ## Conclusão do portão da Fase 0
 - Desempenho, memória e persistência: **aprovados** nos dois renderizadores, inclusive com o mapa inteiro de 25 regiões carregado.
-- Pendente (não bloqueia, mas precisa de solução antes da Fase 2):
-  1. 1 quadro de 78 ms no voo pelo mapa inteiro.
-  2. Trabalho do streamer passa do orçamento de 2 ms em alguns quadros.
-  3. Pico de compilação de shaders no início.
-  4. Árvores somem depois de ~640 m (faltam os impostores de longe).
+- Resolvido em 07/12: picos (eram do teste), varredura lenta do streamer, pico de shaders (tela de carregamento), árvores sumindo ao longe (nível "distante" até ~2 km).
+- Pendente:
+  1. Passos de montagem de 4–6 ms (meta 2 ms).
+  2. Medir a RAM do processo inteiro (Gerenciador de Tarefas), não só a do Godot.
+  3. Teste de save com 64 células alteradas.
 - Ainda não testado: navegador de outras máquinas, notebook, e uma pessoa jogando de verdade.
 
 ## Predefinições gráficas propostas
