@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="WorldObjectType" format=3]
+
+[ext_resource type="Script" path="res://scripts/world_streaming/world_object_type.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+albedo_color = Color(0.3, 0.42, 0.18, 1)
+roughness = 1.0
+
+[sub_resource type="SphereMesh" id="near"]
+material = SubResource("mat")
+radius = 0.9
+height = 1.3
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="far"]
+material = SubResource("mat")
+radius = 0.9
+height = 1.3
+radial_segments = 5
+rings = 3
+
+[resource]
+script = ExtResource("1")
+type_id = 2
+display_name = "Arbusto (provisorio)"
+mesh_near = SubResource("near")
+mesh_far = SubResource("far")
+mesh_offset_y = 0.5
+near_end = 80.0
+far_end = 250.0
+cast_shadows_near = false
+cast_shadows_far = false
+has_collision = true
+blocks_movement = false
+collision_radius = 0.8
+collision_height = 1.6
+interaction = 2
+becomes_type = -1
+yield_item = &"fibra"
+yield_amount = 3

@@ -1,0 +1,40 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+
+config/name="WILDHAVEN"
+config/description="Sobrevivencia em mundo aberto. Fase 0: Prova de Arquitetura."
+config/features=PackedStringArray("4.7", "Forward Plus")
+run/main_scene="res://scenes/main/prova_arquitetura.tscn"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/vsync/vsync_mode=0
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/terrain_3d/plugin.cfg")
+
+[layer_names]
+
+3d_physics/layer_1="mundo"
+3d_physics/layer_2="jogador"
+3d_physics/layer_3="interativo"
+3d_physics/layer_4="animais"
+3d_physics/layer_5="construcao"
+3d_physics/layer_6="previa"
+
+[rendering]
+
+renderer/rendering_method.web="gl_compatibility"
+
+anti_aliasing/quality/msaa_3d=0
+
+[autoload]
+
+EventBus="*res://scripts/core/event_bus.gd"
+WorldState="*res://scripts/save/world_state.gd"
+SaveManager="*res://scripts/save/save_manager.gd"

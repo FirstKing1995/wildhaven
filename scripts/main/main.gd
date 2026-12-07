@@ -1,0 +1,122 @@
+extends Node3D
+## Cena da Prova de Arquitetura (Fase 0): terreno 2 x 2 km, 64 celulas,
+## jogador provisorio, save e testes automaticos.
+##
+## Argumentos (depois de "--"):
+##   --terrain-dir=res://world/terrain/data_full   usa o terreno de 25 regioes
+##   --bench=rota | persist | persist_check        roda um teste e fecha
+##   --novo                                        ignora o save existente
+
+const START := Vector3(640.0, 0.0, 640.0)
+const AUTOSAVE_SECONDS := 120.0
+
+@onready var terrain: Terrain3D = $Terrain3D
+@onready var streamer: WorldStreamer = $Mundo
+@onready var player: Player = $Jogador
+
+var _autosave := AUTOSAVE_SECONDS
+var _ready_to_play := false
+
+
+func _ready() -> void:
+	InputSetup.ensure_actions()
+	get_tree().set_auto_accept_quit(false)
+	var args := OS.get_cmdline_user_args()
+	for a in args:
+		if a.begins_with("--terrain-dir="):
+			terrain.data_directory = a.get_slice("=", 1)
+	terrain.clipmap_target = player
+	terrain.collision_target = player
+	$Sol.rotation_degrees = Vector3(-48.0, 35.0, 0.0)
+
+	player.set_physics_process(false)
+	await TerrainLook.apply(terrain)
+
+	var bench := ""
+	for a in args:
+		if a.begins_with("--bench="):
+			bench = a.get_slice("=", 1)
+	if bench != "":
+		SaveManager.slot_name = "teste"
+	var fresh := args.has("--novo") or bench == "rota" or bench == "persist"
+	if fresh:
+		_delete_save_for_tests(bench)
+	if not fresh and SaveManager.has_save():
+		SaveManager.load_game()
+	else:
+		player.global_position = START
+		player.rotation.y = deg_to_rad(-45.0)
+	_put_on_ground()
+	streamer.force_load_now()
+	player.set_physics_process(true)
+	_ready_to_play = true
+
+	if bench != "":
+		var runner := BenchmarkRunner.new()
+		runner.name = "Benchmark"
+		runner.mode = bench
+		runner.main = self
+		add_child(runner)
+
+
+func _put_on_ground() -> void:
+	var h := terrain.data.get_height(player.global_position)
+	if is_nan(h):
+		h = 100.0
+	if player.flying:
+		player.global_position.y = maxf(player.global_position.y, h + 2.0)
+	elif player.global_position.y < h + 1.0 or player.global_position.y > h + 50.0:
+		player.global_position.y = h + 1.2
+
+
+func ground_height(pos: Vector3) -> float:
+	var h := terrain.data.get_height(pos)
+	return 0.0 if is_nan(h) else h
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _ready_to_play:
+		return
+	if event.is_action_pressed(&"salvar"):
+		SaveManager.save_game()
+	elif event.is_action_pressed(&"carregar"):
+		load_and_rebuild()
+
+
+func load_and_rebuild() -> Dictionary:
+	var info := SaveManager.load_game()
+	if info.ok:
+		_put_on_ground()
+		streamer.reload_all()
+	return info
+
+
+func _process(delta: float) -> void:
+	if not _ready_to_play or has_node("Benchmark"):
+		return
+	_autosave -= delta
+	if _autosave <= 0.0:
+		_autosave = AUTOSAVE_SECONDS
+		SaveManager.save_game()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if _ready_to_play and not has_node("Benchmark"):
+			SaveManager.save_game()
+		get_tree().quit()
+
+
+func _delete_save_for_tests(_bench: String) -> void:
+	for d in [SaveManager.slot_dir(), SaveManager.backup_dir()]:
+		_remove_dir(d)
+
+
+func _remove_dir(path: String) -> void:
+	if not DirAccess.dir_exists_absolute(path):
+		return
+	for f in DirAccess.get_files_at(path):
+		DirAccess.remove_absolute(path.path_join(f))
+	for sub in DirAccess.get_directories_at(path):
+		_remove_dir(path.path_join(sub))
+	DirAccess.remove_absolute(path)

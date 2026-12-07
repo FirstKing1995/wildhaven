@@ -1,0 +1,6 @@
+.godot/
+*.tmp
+/export/
+/benchmarks/*.png
+/build/
+/world/terrain/data_full/

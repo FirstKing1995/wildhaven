@@ -1,0 +1,82 @@
+# WILDHAVEN — Roadmap
+
+Atualizado em 06/12/2026. Cada fase termina num **portão**: só se avança quando o critério foi visto rodando no Godot, no PC do usuário.
+
+Princípio: a arquitetura nasce pronta para 26 km², o conteúdo cresce uma região por vez.
+
+---
+
+## Fase 0 — Prova de Arquitetura (4 regiões)  ← PRÓXIMA
+
+Objetivo: provar carregamento, desempenho e persistência antes de existir qualquer sistema de jogo. Tudo com cubos, cilindros e cápsulas — zero arte.
+
+Entregas:
+1. Godot 4.7.2 portátil em `C:\Stack\apps\Godot` + projeto na raiz + Git local.
+2. Terrain3D 1.1.0 instalado; terreno de teste 2 × 2 regiões (2.048 × 2.048 m) com relevo gerado e 2 texturas.
+3. Mapa sintético de 25 regiões (5.120 m, relevo por ruído) só para medir memória do terreno inteiro.
+4. World Baker mínimo: gera 64 células com ~300 "árvores" (cilindros), ~100 "pedras" e ~50 "arbustos" cada (~29 mil objetos).
+5. WorldStreamer: carrega/descarrega células por distância, em thread, com orçamento por quadro e histerese.
+6. Jogador cápsula (andar/correr) + câmera livre rápida de depuração (60 m/s).
+7. Persistência mínima: cortar árvore, pegar pedra, colocar caixa → ir a 1,5 km → voltar → tudo igual. Fechar o jogo → abrir → tudo igual.
+8. Painel de depuração na tela: FPS, tempo de quadro, células carregadas, objetos ativos, RAM, VRAM, draw calls.
+9. Teste dos dois renderizadores (Forward+ e Compatibility) com a mesma cena.
+
+Portão (preencher em `PERFORMANCE.md`):
+- [ ] Média ≥ 30 FPS e 1% mínimo ≥ 20 FPS andando e correndo, na resolução escolhida
+- [ ] Nenhum quadro acima de 50 ms ao cruzar células voando a 60 m/s
+- [ ] RAM do jogo < 3 GB; VRAM < 1,5 GB (com o mapa sintético de 25 regiões)
+- [ ] Persistência: 10 de 10 testes de ida e volta sem erro; save/load sem perda
+- [ ] Salvar com 64 células alteradas em < 200 ms (ou sem travar a tela)
+
+Se o portão falhar: ajustar (vertex_spacing, densidade, distâncias, renderizador, tamanho de célula) e repetir. Só então seguir.
+
+## Fase 1 — Personagem e controle
+Movimento completo (andar, correr, agachar, pular, rampas, degraus), câmera em primeira pessoa confortável, opções de balanço de câmera, sons de passo por superfície (placeholder). Portão: andar 10 minutos sem desconforto nem travamento em quina.
+
+## Fase 2 — Mapa-mestre e primeira região de verdade
+Imagens do mapa-mestre (relevo, biomas, rios, trilhas, pontos de interesse) para os 26 km²; produção real da região inicial (floresta temperada + campo). Portão: uma caminhada de 15 minutos na região inicial com pelo menos 3 descobertas.
+
+## Fase 3 — Interação e coleta
+Mira, prompt de interação, coleta de galhos, pedras, fibras, frutas; derrubar árvore com toco; regeneração fora da vista.
+
+## Fase 4 — Inventário
+Slots, pilhas, peso com penalidade gradual (nunca "não anda"), baús, transferência rápida, ordenar, filtrar, buscar, "depositar iguais".
+
+## Fase 5 — Sobrevivência
+Saúde, fome, sede, energia, temperatura; HUD que explica a causa de cada perda; descanso/sono.
+
+## Fase 6 — Crafting
+Receitas como dados, bancada, mostrar o que falta, fabricar puxando de baús próximos.
+
+## Fase 7 — Construção
+Prévia, rotação, encaixe opcional, custo visível antes de colocar, desmontar devolvendo material, persistência por célula.
+
+## Fase 8 — Clima e tempo
+Ciclo de dia, sol, noite, chuva, neblina, vento, temperatura ambiente, abrigo.
+
+## Fase 9 — Animais
+Coelho, veado, lobo; população virtual; IA por distância; caça.
+
+## Fase 10 — Fogueira e alimentação
+Combustível, calor, cozinhar, ferver água, luz.
+
+## Fase 11 — Save avançado
+Migrações, recuperação de arquivo corrompido, autosave, slots.
+
+## Fase 12 — Conteúdo
+Segundo bioma, pontos de interesse, ruínas, cabanas, mais recursos. Uma região por vez.
+
+## Fase 13 — Polimento
+Áudio, animações, interface, otimização, dificuldade.
+
+---
+
+## MVP (validação do núcleo)
+1 personagem · 1 região grande · 2 biomas · 2 espécies · 10 recursos · 4 ferramentas · 8 receitas · 8 peças · bancada · fogueira · 3 climas · 5 atributos · dia e noite · save/load.
+
+## Depois do MVP
+Pesca, agricultura, domesticação, cavernas, neve e tempestade, mais regiões até completar os 25 km².
+
+## Dívidas e alertas permanentes
+- Ids estáveis de objetos do mundo: qualquer mudança nos dados base exige migração de save.
+- Toda dependência nova (plugin, asset) passa por licença e por teste antes de entrar.

@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main/main.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/world_streaming/world_streamer.gd" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/debug/debug_hud.gd" id="4"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ceu_mat"]
+sky_top_color = Color(0.36, 0.5, 0.68, 1)
+sky_horizon_color = Color(0.72, 0.76, 0.8, 1)
+ground_horizon_color = Color(0.72, 0.76, 0.8, 1)
+
+[sub_resource type="Sky" id="ceu"]
+sky_material = SubResource("ceu_mat")
+
+[sub_resource type="Environment" id="ambiente"]
+background_mode = 2
+sky = SubResource("ceu")
+ambient_light_source = 3
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.68, 0.73, 0.78, 1)
+fog_density = 0.0011
+fog_sky_affect = 0.4
+
+[node name="ProvaArquitetura" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Ambiente" type="WorldEnvironment" parent="."]
+environment = SubResource("ambiente")
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+light_color = Color(1, 0.95, 0.86, 1)
+shadow_enabled = true
+directional_shadow_mode = 1
+directional_shadow_max_distance = 120.0
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+data_directory = "res://world/terrain/data"
+free_editor_textures = false
+
+[node name="Mundo" type="Node3D" parent="." node_paths=PackedStringArray("target")]
+script = ExtResource("2")
+target = NodePath("../Jogador")
+
+[node name="Jogador" parent="." node_paths=PackedStringArray("streamer") instance=ExtResource("3")]
+streamer = NodePath("../Mundo")
+
+[node name="Painel" type="CanvasLayer" parent="." node_paths=PackedStringArray("streamer", "player")]
+script = ExtResource("4")
+streamer = NodePath("../Mundo")
+player = NodePath("../Jogador")
