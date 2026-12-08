@@ -4,6 +4,7 @@ extends Node
 ##   rota          parado 20 s, andando 30 s, voo a 60 m/s cruzando o mapa
 ##   persist       10 idas e voltas de 1,5 km conferindo as mudancas; depois salva
 ##   persist_check abre o save do teste anterior e confere tudo de novo
+##   movimento     pista de teste do controle (velocidade, pulo, degraus, rampas, teto, passos)
 ##   foto          tira uma captura de tela do ponto inicial e fecha
 
 const OUT_DIR := "res://benchmarks/"
@@ -69,10 +70,19 @@ func _run() -> void:
 			result.merge(await _persist())
 		"persist_check":
 			result.merge(await _persist_check())
+		"movimento":
+			result.merge(await MovementTest.new().run(self, _player))
 		"foto":
-			_ground(_player, 1.7)
+			_ground(_player, 0.1)
 			await _wait_seconds(1.0)
 			_screenshot("foto")
+			# Menu de pausa aberto, para conferir o layout.
+			var pause := PauseMenu.new()
+			main.add_child(pause)
+			pause.open()
+			await _wait_seconds(0.5)
+			_screenshot("menu")
+			pause.close()
 	result["ram_static_peak_mb"] = snappedf(_mem_peak / 1048576.0, 0.1)
 	result["vram_peak_mb"] = snappedf(_vram_peak / 1048576.0, 0.1)
 	result["streamer"] = _streamer.stats.duplicate()
@@ -92,7 +102,7 @@ func _route() -> Dictionary:
 		var dt := await _frame()
 		t += dt
 		_player.rotate_y(deg_to_rad(18.0) * dt)
-		_ground(_player, 1.7)
+		_ground(_player, 0.1)
 	out["parado"] = _end()
 	# Captura fora da medicao: ler a imagem da GPU trava ~100 ms e sujava o resultado.
 	_screenshot("parado")
@@ -105,7 +115,7 @@ func _route() -> Dictionary:
 		var dt := await _frame()
 		t += dt
 		_player.global_position += Vector3(dir.x, 0, dir.z).normalized() * 6.0 * dt
-		_ground(_player, 1.7)
+		_ground(_player, 0.1)
 	out["andando"] = _end()
 	# 3) Voo a 60 m/s por todo o terreno carregado.
 	var size := float(main.terrain.data.get_region_count())

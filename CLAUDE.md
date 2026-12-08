@@ -45,7 +45,7 @@ Trocar qualquer versão exige registrar o motivo em `docs/CHANGELOG.md`.
 
 - Godot: `C:\Stack\apps\Godot\Godot_v4.7.2-stable_win64_console.exe` (editor: o `.exe` sem `_console`).
 - Gerar mundo: `--headless --path . --script res://tools/bake_world.gd -- --area=proto` (ou `--area=full`).
-- Testes: `--path . -- --bench=rota` (janela, GPU), `--headless --path . -- --bench=persist` e depois `persist_check`, `--bench=foto` (captura em `benchmarks/`).
+- Testes: `--path . -- --bench=rota` (janela, GPU), `--headless --path . -- --bench=persist` e depois `persist_check`, `--bench=foto` (captura em `benchmarks/`), `--headless --path . -- --bench=movimento` (pista de teste do controle).
 - Publicar web: `bash tools/publicar_web.sh "mensagem"` (ramo gh-pages → https://firstking1995.github.io/wildhaven/).
 - Repositório: github.com/FirstKing1995/wildhaven (público por enquanto, a pedido do usuário; fechar antes da plataforma final).
 

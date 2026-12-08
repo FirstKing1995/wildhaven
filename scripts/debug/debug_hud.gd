@@ -29,7 +29,7 @@ func _ready() -> void:
 	_help = _make_label(Vector2(0, 0), 14)
 	_help.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_LEFT)
 	_help.position = Vector2(10, -150)
-	_help.text = "WASD andar | Shift correr | Espaco pular | Mouse olhar\nE cortar/pegar | B colocar caixa | F voo livre (60 m/s)\nF5 salvar | F9 carregar | F3 painel | Esc soltar o mouse"
+	_help.text = "WASD andar | Shift correr | C agachar | Espaco pular | Mouse olhar\nE cortar/pegar | B colocar caixa | F voo livre (60 m/s)\nF5 salvar | F9 carregar | F3 painel | Esc pausa e opcoes"
 	var cross := _make_label(Vector2.ZERO, 20)
 	cross.text = "+"
 	cross.set_anchors_and_offsets_preset(Control.PRESET_CENTER)

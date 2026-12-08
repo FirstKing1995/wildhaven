@@ -1,0 +1,61 @@
+{
+  "adapter": "AMD Radeon R7 200 Series",
+  "andando": {
+    "draw_calls_last": 210.0,
+    "fps_1pct_low": 40.5,
+    "fps_avg": 45.6,
+    "frame_ms_avg": 21.92,
+    "frame_ms_p99": 24.69,
+    "frame_ms_worst": 25.06,
+    "frames": 1369,
+    "frames_over_50ms": 0,
+    "primitives_last": 480160.0
+  },
+  "date": "2026-12-08T17:21:26",
+  "mode": "rota",
+  "parado": {
+    "draw_calls_last": 250.0,
+    "fps_1pct_low": 48.0,
+    "fps_avg": 55.4,
+    "frame_ms_avg": 18.05,
+    "frame_ms_p99": 20.83,
+    "frame_ms_worst": 20.83,
+    "frames": 1107,
+    "frames_over_50ms": 0,
+    "primitives_last": 643056.0
+  },
+  "ram_static_peak_mb": 128.7,
+  "renderer": "forward_plus",
+  "resolution": "(1280.0, 720.0)",
+  "spikes_over_40ms": [],
+  "streamer": {
+    "builds": 468,
+    "frame_work_ms": 0.008,
+    "last_build_ms": 3.984,
+    "loading": 0,
+    "max_build_ms": 4.975,
+    "max_data_get_ms": 1.236,
+    "max_frame_work_ms": 6.1,
+    "max_scan_ms": 0.794,
+    "max_unload_ms": 0.016,
+    "queue": 0,
+    "unloads": 4
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 4,
+  "voo": {
+    "distance_m": 8188,
+    "draw_calls_last": 224.0,
+    "fps_1pct_low": 32.7,
+    "fps_avg": 45.1,
+    "frame_ms_avg": 22.19,
+    "frame_ms_p99": 30.56,
+    "frame_ms_worst": 31.15,
+    "frames": 6153,
+    "frames_over_50ms": 0,
+    "primitives_last": 728928.0,
+    "streamer_max_build_ms": 4.975,
+    "streamer_max_frame_work_ms": 6.1
+  },
+  "vram_peak_mb": 262.1
+}

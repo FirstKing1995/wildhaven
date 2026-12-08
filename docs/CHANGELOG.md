@@ -1,5 +1,13 @@
 # WILDHAVEN — Changelog
 
+## 08/12/2026 — Fase 1: personagem e controle
+- Jogador dividido em quatro scripts: corpo (`player.gd`), câmera (`player_camera.gd`), mira e coleta (`player_interaction.gd`) e passos (`footsteps.gd`).
+- Origem do jogador agora fica nos pés; saves da Fase 0 são convertidos ao carregar.
+- Movimento com aceleração, agachar, degraus, rampas, pulo com tolerância.
+- Novo autoload `GameSettings` (opções em `user://settings.cfg`) e menu de pausa no Esc.
+- Sons de passo provisórios gerados por código (sem arquivo de terceiros); trocar por gravações CC0 na Fase 13.
+- Teste `--bench=movimento` com pista suspensa: 14 de 14. `persist`, `persist_check` e `rota` continuam passando (rota igual à Fase 0).
+
 ## 07/12/2026 (madrugada) — Fase 0: ajustes
 - Floresta distante: terceiro nível de célula (FAR) com só as árvores simples até ~2 km.
 - Tela de carregamento: shaders compilam atrás dela.

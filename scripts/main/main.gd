@@ -26,6 +26,7 @@ func _ready() -> void:
 	for a in args:
 		if a.begins_with("--terrain-dir="):
 			_replace_terrain(a.get_slice("=", 1))
+	terrain.add_to_group(&"terreno")
 	terrain.clipmap_target = player
 	terrain.collision_target = player
 	$Sol.rotation_degrees = Vector3(-48.0, 35.0, 0.0)
@@ -56,6 +57,10 @@ func _ready() -> void:
 	for k in 30:
 		await get_tree().process_frame
 	loading.queue_free()
+	var pause := PauseMenu.new()
+	pause.name = "Pausa"
+	pause.enabled = bench == ""
+	add_child(pause)
 
 	if bench != "":
 		var runner := BenchmarkRunner.new()
@@ -105,8 +110,8 @@ func _put_on_ground() -> void:
 		h = 100.0
 	if player.flying:
 		player.global_position.y = maxf(player.global_position.y, h + 2.0)
-	elif player.global_position.y < h + 1.0 or player.global_position.y > h + 50.0:
-		player.global_position.y = h + 1.2
+	elif player.global_position.y < h - 0.5 or player.global_position.y > h + 50.0:
+		player.global_position.y = h + 0.05
 
 
 func ground_height(pos: Vector3) -> float:

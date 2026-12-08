@@ -9,9 +9,9 @@ o carregamento por células, o desempenho e o save funcionam antes de construir 
 Jogar no navegador: https://firstking1995.github.io/wildhaven/
 
 ## Controles
-WASD andar · Shift correr · Espaço pular · Mouse olhar (clique na tela para prender o mouse)
+WASD andar · Shift correr · C agachar · Espaço pular · Mouse olhar (clique na tela para prender o mouse)
 E cortar árvore / pegar pedra, arbusto ou caixa · B colocar caixa · F voo livre (60 m/s)
-F5 salvar · F9 carregar · F3 painel de números · Esc soltar o mouse
+F5 salvar · F9 carregar · F3 painel de números · Esc pausa e opções
 
 O jogo salva sozinho a cada 2 minutos e carrega o último save ao abrir.
 

@@ -9,13 +9,14 @@ const ACTIONS := {
 	&"mover_direita": [KEY_D],
 	&"correr": [KEY_SHIFT],
 	&"pular": [KEY_SPACE],
+	&"agachar": [KEY_C],
 	&"interagir": [KEY_E],
 	&"colocar_caixa": [KEY_B],
 	&"voo_livre": [KEY_F],
 	&"salvar": [KEY_F5],
 	&"carregar": [KEY_F9],
 	&"depuracao": [KEY_F3],
-	&"liberar_mouse": [KEY_ESCAPE],
+	&"pausar": [KEY_ESCAPE],
 }
 
 
@@ -28,3 +29,8 @@ static func ensure_actions() -> void:
 			var ev := InputEventKey.new()
 			ev.physical_keycode = key
 			InputMap.action_add_event(action, ev)
+	# Ctrl tambem agacha, menos no navegador (Ctrl+W fecha a aba).
+	if not OS.has_feature("web"):
+		var ctrl := InputEventKey.new()
+		ctrl.physical_keycode = KEY_CTRL
+		InputMap.action_add_event(&"agachar", ctrl)

@@ -37,6 +37,17 @@ Se o portão falhar: ajustar (vertex_spacing, densidade, distâncias, renderizad
 ## Fase 1 — Personagem e controle
 Movimento completo (andar, correr, agachar, pular, rampas, degraus), câmera em primeira pessoa confortável, opções de balanço de câmera, sons de passo por superfície (placeholder). Portão: andar 10 minutos sem desconforto nem travamento em quina.
 
+**Estado em 08/12/2026: construída, falta o teste humano.**
+- [x] Andar 4 m/s, correr 7, agachado 2, com aceleração (sem arranque seco)
+- [x] Pulo de 1,1 m com tolerância de borda (0,12 s) e pulo antecipado (0,12 s)
+- [x] Agachar (C, ou Ctrl fora do navegador); não levanta embaixo de teto
+- [x] Degraus até 0,42 m; rampas até 46°; encosta mais íngreme não sobe
+- [x] Câmera: balanço ajustável, suavização no degrau, mergulho ao aterrissar, visão mais aberta ao correr
+- [x] Menu de pausa (Esc) com sensibilidade, FOV, balanço, volume, inverter, agachar/correr alternando
+- [x] Passos por superfície (grama, rocha, madeira) com sons provisórios gerados por código
+- [x] Teste automático `--bench=movimento`: 14 de 14
+- [ ] Teste humano de 10 minutos (usuário)
+
 ## Fase 2 — Mapa-mestre e primeira região de verdade
 Imagens do mapa-mestre (relevo, biomas, rios, trilhas, pontos de interesse) para os 26 km²; produção real da região inicial (floresta temperada + campo). Portão: uma caminhada de 15 minutos na região inicial com pelo menos 3 descobertas.
 

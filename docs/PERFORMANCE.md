@@ -87,3 +87,12 @@ Cena: cones de 12 m com 24 lados (≈ 600 triângulos, mais pesado que uma árvo
 | Sombras do sol | 2 cascatas, 120 m | 4 cascatas, 300 m |
 | Árvores com detalhe | 120 m | 250 m |
 | Neblina | por distância | volumétrica (só Forward+) |
+
+## 08/12/2026 — Fase 1 (jogador novo), R7 240, 720p, Forward+
+| Trecho | FPS médio | 1% baixo | Quadros > 50 ms |
+|---|---|---|---|
+| Parado | 55,4 | 48,0 | 0 |
+| Andando | 45,6 | 40,5 | 0 |
+| Voo | 45,1 | 32,7 | 0 |
+
+Igual à Fase 0: o jogador novo não pesou. `--bench=movimento`: 14 de 14 verificações.

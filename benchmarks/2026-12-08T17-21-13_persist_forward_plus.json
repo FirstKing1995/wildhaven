@@ -1,0 +1,53 @@
+{
+  "adapter": "",
+  "date": "2026-12-08T17:21:08",
+  "expected": {
+    "base_count": 405,
+    "cell": [
+      2,
+      2
+    ],
+    "changed": {
+      "2752512": 3,
+      "2752513": 3,
+      "2752514": 3,
+      "2752799": -1,
+      "2752800": -1,
+      "2752861": -1
+    },
+    "placed": [
+      1,
+      2
+    ]
+  },
+  "failures": [],
+  "mode": "persist",
+  "pass": true,
+  "ram_static_peak_mb": 94.3,
+  "renderer": "forward_plus",
+  "resolution": "(64.0, 64.0)",
+  "round_trips": 10,
+  "save": {
+    "backup_ms": 0.454,
+    "cells_written": 1,
+    "ok": true,
+    "total_ms": 25.006
+  },
+  "spikes_over_40ms": [],
+  "streamer": {
+    "builds": 403,
+    "frame_work_ms": 4.405,
+    "last_build_ms": 4.389,
+    "loading": 0,
+    "max_build_ms": 11.303,
+    "max_data_get_ms": 1.098,
+    "max_frame_work_ms": 5.278,
+    "max_scan_ms": 0.481,
+    "max_unload_ms": 0.913,
+    "queue": 0,
+    "unloads": 370
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 4,
+  "vram_peak_mb": 0.0
+}
