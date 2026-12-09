@@ -16,7 +16,7 @@ Prioridade: CC0 (Poly Haven, Kenney, Quaternius, ambientCG) > CC-BY (exige créd
 
 | Nome | Autor | Site | Licença | Link original | Data | Restrições | Atribuição |
 |---|---|---|---|---|---|---|---|
-| Stylized Nature MegaKit (versão Standard grátis: 68 modelos glTF + texturas) | Quaternius | quaternius.itch.io | CC0 1.0 (domínio público; texto em `assets/terceiros/quaternius_nature/LICENSE_CC0.txt`) | https://quaternius.itch.io/stylized-nature-megakit | 08/12/2026 | Nenhuma | Opcional (créditos: "Modelos de natureza por Quaternius") |
+| Stylized Nature MegaKit (versão Standard grátis: 68 modelos glTF + texturas) | Quaternius | quaternius.itch.io | CC0 1.0 (domínio público; texto em `assets/terceiros/quaternius_nature/LICENSE_CC0.txt`) | https://quaternius.itch.io/stylized-nature-megakit | 08/12/2026 | Nenhuma. 09/12: flores, trevo, pedrinhas e cogumelo do mesmo pacote viram enfeites da grama (`tools/importar_detalhes.gd`, malhas simplificadas) | Opcional (créditos: "Modelos de natureza por Quaternius") |
 
 ## Alertas
 - **Mixamo:** termos da Adobe permitem uso em jogos, mas exigem conta Adobe e proíbem redistribuir os arquivos soltos. Confirmar os termos no dia do uso.

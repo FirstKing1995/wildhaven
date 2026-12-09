@@ -13,6 +13,7 @@ mesh_far = ExtResource("1_j7d3m")
 near_end = 50.0
 far_end = 120.0
 cast_shadows_near = false
+cast_shadows_mid = false
 has_collision = false
 blocks_movement = false
 collision_radius = 0.8

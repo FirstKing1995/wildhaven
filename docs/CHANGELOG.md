@@ -1,5 +1,14 @@
 # WILDHAVEN — Changelog
 
+## 09/12/2026 (tarde) — 60 FPS no Baixo, floresta densa, flores
+- Teste `--bench=perfil`: mede o custo de cada parte na placa de vídeo.
+- Texturas do pacote com mipmaps e compressão VRAM (estavam cruas): floresta 56 → 31 ms.
+- Sombra por procuração: árvore de perto sem sombra, versão simples projeta a sombra. Plantas pequenas sem sombra. Sombras mais curtas e filtro por qualidade.
+- Céu: nuvens de textura pronta (8 ms → ~0). Shaders de vento sem inversão de matriz. Anisotrópico, brilho bicúbico, malha e sombra do terreno por qualidade. Escala de render Médio 80%.
+- Limite de FPS (padrão 60, menu Esc) e 15 FPS fora de foco. Qualidade padrão: Baixo.
+- Mundo regerado (versão 3): campos verdes com manchas pintadas, florestas ~1,6x mais densas, mais samambaias. Saves antigos mantêm jogador e descobertas; mudanças nas células são descartadas.
+- Flores feitas por código (branco, amarelo, lilás) em manchas nos campos, com a grama mais baixa ali; trevos e cogumelos na mata; pedrinhas. `tools/importar_detalhes.gd`.
+
 ## 09/12/2026 — Grama densa, céu pintado e luz (pesquisa de mods)
 - Pesquisa em `PESQUISA_VISUAL.md`: ideias de Ghost of Tsushima, mods de Skyrim (grama, cache, DynDOLOD, Upscaler, Community Shaders) e shaders de Minecraft.
 - Grama: dois anéis (tufo cheio de 14 folhas perto, tufo leve longe), ~4x mais densa, manchas altas e secas por ruído, normal arredondada, base escura, cor que funde com o chão ao longe.

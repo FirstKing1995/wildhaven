@@ -393,8 +393,11 @@ func _carve() -> void:
 # --- Cores ---
 
 func _color_map() -> PackedByteArray:
-	var cols := [Color(0.70, 0.76, 0.40), Color(0.46, 0.58, 0.29), Color(0.37, 0.48, 0.29),
-		Color(0.62, 0.61, 0.57), Color(0.45, 0.47, 0.29)]
+	# Verdes vivos das referencias pintadas (09/12): campo claro, floresta mais funda.
+	var cols := [Color(0.58, 0.80, 0.32), Color(0.42, 0.64, 0.27), Color(0.36, 0.54, 0.29),
+		Color(0.62, 0.61, 0.57), Color(0.45, 0.52, 0.29)]
+	var sunny := Color(0.80, 0.84, 0.36)     # manchas amarelo-esverdeadas (sol, flor miuda)
+	var deep := Color(0.28, 0.50, 0.30)      # manchas verde-azuladas (sombra pintada)
 	var dirt := Color(0.58, 0.47, 0.33)
 	var wet := Color(0.47, 0.43, 0.36)
 	var sand := Color(0.74, 0.68, 0.52)
@@ -404,6 +407,16 @@ func _color_map() -> PackedByteArray:
 	vary.seed = MasterMap.SEED + 11
 	vary.frequency = 0.04
 	var vimg := vary.get_image(PX, PX, false, false, true).get_data()
+	# Duas manchas grandes, como pinceladas largas de tinta.
+	var paint := FastNoiseLite.new()
+	paint.seed = MasterMap.SEED + 23
+	paint.frequency = 0.012
+	paint.fractal_octaves = 3
+	var pimg := paint.get_image(PX, PX, false, false, true).get_data()
+	var paint2 := FastNoiseLite.new()
+	paint2.seed = MasterMap.SEED + 29
+	paint2.frequency = 0.02
+	var qimg := paint2.get_image(PX, PX, false, false, true).get_data()
 	var out := PackedByteArray()
 	out.resize(PX * PX * 4)
 	for j in PX:
@@ -414,6 +427,12 @@ func _color_map() -> PackedByteArray:
 			var h := hf[k]
 			var c: Color = cols[coarse_biome(x, z)]
 			c = c * (0.88 + 0.24 * vimg[k] / 255.0)
+			var bio := coarse_biome(x, z)
+			if bio != 3:
+				var pa := pimg[k] / 255.0
+				var pb := qimg[k] / 255.0
+				c = c.lerp(sunny, smoothstep(0.62, 0.85, pa) * (0.55 if bio == 0 else 0.3))
+				c = c.lerp(deep, smoothstep(0.6, 0.85, pb) * 0.45)
 			# Inclinacao: rocha aparece sem tinta de bioma.
 			var hx := hf[k + 1] - hf[k - 1] if i > 0 and i < PX - 1 else 0.0
 			var hz := hf[k + PX] - hf[k - PX] if j > 0 and j < PX - 1 else 0.0
@@ -495,19 +514,20 @@ func _bake_cell(terrain: Terrain3D, cell: Vector2i) -> CellData:
 	var data := CellData.new()
 	data.cell = cell
 	data.generator_seed = MasterMap.SEED
-	data.data_version = 2
+	data.data_version = 3   # = SaveManager.WORLD_VERSION
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([MasterMap.SEED, cell.x, cell.y])
 	var origin := WorldGrid.cell_origin(cell)
 	# Ordem fixa. Nunca mudar sem migracao de save.
 	#                                     campo  floresta conif  montanha pantano
-	_scatter(terrain, data, rng, origin, PINE, 7.0, [0.01, 0.07, 0.42, 0.05, 0.03])
-	_scatter(terrain, data, rng, origin, BROADLEAF, 8.0, [0.015, 0.36, 0.05, 0.0, 0.07])
+	# 09/12: florestas mais densas (pedido do usuario; sombra por procuracao paga a conta).
+	_scatter(terrain, data, rng, origin, PINE, 6.0, [0.01, 0.08, 0.50, 0.05, 0.03])
+	_scatter(terrain, data, rng, origin, BROADLEAF, 7.0, [0.015, 0.46, 0.06, 0.0, 0.07])
 	_scatter(terrain, data, rng, origin, ROCK, 16.0, [0.06, 0.15, 0.25, 0.5, 0.03])
-	_scatter(terrain, data, rng, origin, BUSH, 10.0, [0.10, 0.18, 0.08, 0.04, 0.20])
+	_scatter(terrain, data, rng, origin, BUSH, 10.0, [0.10, 0.26, 0.12, 0.04, 0.20])
 	_scatter(terrain, data, rng, origin, BRANCH, 12.0, [0.02, 0.18, 0.14, 0.02, 0.06])
 	_scatter(terrain, data, rng, origin, REED, 5.0, [0.0, 0.0, 0.0, 0.0, 0.12])
-	_scatter(terrain, data, rng, origin, FERN, 6.0, [0.03, 0.30, 0.18, 0.0, 0.15])
+	_scatter(terrain, data, rng, origin, FERN, 5.0, [0.03, 0.42, 0.26, 0.0, 0.15])
 	return data
 
 

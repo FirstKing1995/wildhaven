@@ -18,6 +18,19 @@ const NEAR_RADIUS := [0, 1, 1, 2]     # ate onde vai o tufo cheio
 const PER_TILE_NEAR := [0, 650, 850, 1100]
 const PER_TILE_FAR := [260, 320, 420, 520]
 
+## Enfeites miudos (flores, trevos, pedrinhas, cogumelos) sorteados junto com a grama.
+## Tentativas por ladrilho perto; longe so as flores, com metade.
+const DETAIL_TRIES := [80, 160, 220, 300]
+const DETAIL_DIR := "res://data/world/modelos/detalhes/"
+## Flores sao feitas por codigo (_make_flowers): as do pacote viravam pontinhos ao simplificar.
+## Cores das petalas: branco, amarelo, lilas (como nas referencias pintadas).
+const PETALS := [Color(1.0, 0.98, 0.94), Color(1.0, 0.98, 0.94), Color(1.0, 0.86, 0.3), Color(0.78, 0.7, 1.0)]
+## nome -> onde nasce: "campo" (verde claro), "mata" (verde escuro), "qualquer"
+const DETAILS := {
+	"trevo": "mata",
+	"pedrinha_1": "qualquer", "pedrinha_2": "qualquer", "cogumelo": "mata",
+}
+
 var terrain: Terrain3D
 var target: Node3D
 var _tiles := {}          # Vector2i -> [MultiMeshInstance3D, lod]
@@ -26,6 +39,12 @@ var _mesh_lite: ArrayMesh
 var _material: ShaderMaterial
 var _quality := -1
 var _patch := FastNoiseLite.new()
+var _flowers := FastNoiseLite.new()
+var _detail_meshes := {}   # nome -> Mesh
+var _flower_mesh: ArrayMesh
+var _flower_mat: ShaderMaterial
+## Contagem de enfeites montados (para os testes).
+static var detail_counts := {}
 
 
 func _ready() -> void:
@@ -36,6 +55,15 @@ func _ready() -> void:
 	_patch.seed = 41
 	_patch.frequency = 0.035
 	_patch.fractal_octaves = 2
+	_flowers.seed = 77
+	_flowers.frequency = 0.05
+	_flower_mesh = FlowerMesh.build()
+	_flower_mat = ShaderMaterial.new()
+	_flower_mat.shader = preload("res://shaders/flor.gdshader")
+	for d: String in DETAILS:
+		var p := DETAIL_DIR + d + ".res"
+		if ResourceLoader.exists(p):
+			_detail_meshes[d] = load(p)
 	GameSettings.changed.connect(_on_settings)
 	_on_settings()
 
@@ -47,6 +75,7 @@ func _on_settings() -> void:
 	var r: float = (RADIUS[_quality] + 0.5) * TILE
 	_material.set_shader_parameter("fade_end", r)
 	_material.set_shader_parameter("fade_start", r * 0.6)
+	_flower_mat.set_shader_parameter("fade_end", r)
 	for t: Array in _tiles.values():
 		t[0].queue_free()
 	_tiles.clear()
@@ -122,6 +151,8 @@ func _build_tile(key: Vector2i, lod: int) -> MultiMeshInstance3D:
 		var tall := remap(m, -0.6, 0.6, 0.65, 1.55)
 		var dry := clampf(remap(m, 0.05, -0.55, 0.0, 1.0) + (jitter - 0.5) * 0.3, 0.0, 1.0)
 		var hs := s * clampf(tall, 0.55, 1.6) * rng.randf_range(0.85, 1.15)
+		# Nas manchas de flores a grama e mais baixa, para as flores aparecerem.
+		hs *= lerpf(1.0, 0.6, smoothstep(-0.1, 0.25, _flowers.get_noise_2d(x, z)))
 		var b := Basis(Vector3.UP, yaw).scaled(Vector3(s, hs, s))
 		xforms.append(Transform3D(b, Vector3(x, h - 0.03, z)))
 		c.a = dry
@@ -139,7 +170,70 @@ func _build_tile(key: Vector2i, lod: int) -> MultiMeshInstance3D:
 	mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	mmi.material_override = _material
 	add_child(mmi)
+	_build_details(mmi, key, lod)
 	return mmi
+
+
+## Enfeites do ladrilho, como filhos do MultiMesh da grama (somem junto com ele).
+func _build_details(parent: Node3D, key: Vector2i, lod: int) -> void:
+	if _flower_mesh == null:
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(key) ^ 0x5bd1
+	var tries: int = DETAIL_TRIES[_quality] / (1 if lod == 0 else 2)
+	var by_kind := {}
+	for i in tries:
+		var x := (key.x + rng.randf()) * TILE
+		var z := (key.y + rng.randf()) * TILE
+		var yaw := rng.randf() * TAU
+		var roll := rng.randf()
+		var pick := rng.randf()
+		var sc := rng.randf_range(0.85, 1.25)
+		var pos := Vector3(x, 0.0, z)
+		var h := terrain.data.get_height(pos)
+		var c := terrain.data.get_color(pos)
+		if is_nan(h) or is_nan(c.r) or is_nan(c.g):
+			continue
+		var nrm := terrain.data.get_normal(pos)
+		if is_nan(nrm.y) or nrm.y < 0.75:
+			continue
+		var green := c.g - c.r
+		var lum := (c.r + c.g + c.b) / 3.0
+		var flowers := _flowers.get_noise_2d(x, z)
+		var kind := ""
+		if green > 0.06 and lum > 0.38 and flowers > 0.0 and roll < 0.95:
+			kind = "flores"
+		elif lod == 0 and green > 0.06 and lum <= 0.38 and roll < 0.45:
+			kind = "trevo" if pick < 0.85 else "cogumelo"
+		elif lod == 0 and roll < 0.12:
+			kind = "pedrinha_1" if pick < 0.5 else "pedrinha_2"
+		if kind == "" or (kind != "flores" and not _detail_meshes.has(kind)):
+			continue
+		if not by_kind.has(kind):
+			by_kind[kind] = []
+		var xf := Transform3D(Basis(Vector3.UP, yaw).scaled(Vector3.ONE * sc), Vector3(x, h - 0.02, z))
+		# Cor da mancha: cada mancha de flores tem uma cor dominante.
+		var tone: Color = PETALS[int(absf(flowers) * 37.0 + pick * 1.2) % PETALS.size()]
+		by_kind[kind].append([xf, tone])
+	for kind: String in by_kind:
+		var list: Array = by_kind[kind]
+		detail_counts[kind] = detail_counts.get(kind, 0) + list.size()
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.use_custom_data = kind == "flores"
+		mm.mesh = _flower_mesh if kind == "flores" else _detail_meshes[kind]
+		mm.instance_count = list.size()
+		for i in list.size():
+			mm.set_instance_transform(i, list[i][0])
+			if kind == "flores":
+				mm.set_instance_custom_data(i, list[i][1])
+		var mmi := MultiMeshInstance3D.new()
+		mmi.multimesh = mm
+		if kind == "flores":
+			mmi.material_override = _flower_mat
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mmi.visibility_range_end = (RADIUS[_quality] + 0.5) * TILE
+		parent.add_child(mmi)
 
 
 ## Um tufo: folhas finas, cada uma com 2 partes (3 triangulos), curvadas para fora.

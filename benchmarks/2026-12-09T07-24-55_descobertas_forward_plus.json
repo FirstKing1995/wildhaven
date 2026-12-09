@@ -1,0 +1,50 @@
+{
+  "adapter": "AMD Radeon R7 200 Series",
+  "avistados_pelo_mirante": 3,
+  "date": "2026-12-09T07:23:52",
+  "descobertos": [
+    "acampamento",
+    "rocha_partida",
+    "cabana",
+    "pedra_alta"
+  ],
+  "distancia_do_inicio_m": {
+    "acampamento": 311,
+    "cabana": 750,
+    "pedra_alta": 962,
+    "rocha_partida": 264
+  },
+  "enfeites": {
+    "flores": 1750
+  },
+  "enfeites_malhas": [
+    "trevo",
+    "pedrinha_1",
+    "pedrinha_2",
+    "cogumelo"
+  ],
+  "failures": [],
+  "mode": "descobertas",
+  "pass": true,
+  "ram_static_peak_mb": 308.2,
+  "renderer": "forward_plus",
+  "resolution": "(1280.0, 720.0)",
+  "save_ok": true,
+  "spikes_over_40ms": [],
+  "streamer": {
+    "builds": 1271,
+    "frame_work_ms": 0.01,
+    "last_build_ms": 15.402,
+    "loading": 0,
+    "max_build_ms": 47.8,
+    "max_data_get_ms": 0.091,
+    "max_frame_work_ms": 21.438,
+    "max_scan_ms": 2.022,
+    "max_unload_ms": 3.844,
+    "queue": 0,
+    "unloads": 832
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 25,
+  "vram_peak_mb": 320.2
+}

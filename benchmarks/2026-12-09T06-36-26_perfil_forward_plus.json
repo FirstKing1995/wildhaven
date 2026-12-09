@@ -1,0 +1,255 @@
+{
+  "adapter": "AMD Radeon R7 200 Series",
+  "date": "2026-12-09T06:34:48",
+  "mode": "perfil",
+  "perfil": {
+    "campo": {
+      "base": {
+        "cpu_render_ms": 2.34,
+        "draws": 1262,
+        "gpu_ms": 24.63,
+        "quadro_ms": 25.5,
+        "tris_k": 554
+      },
+      "escala_50": {
+        "cpu_render_ms": 2.36,
+        "draws": 1262,
+        "gpu_ms": 16.8,
+        "quadro_ms": 17.57,
+        "tris_k": 554
+      },
+      "glow_sem_bicubico": {
+        "cpu_render_ms": 2.33,
+        "draws": 1262,
+        "gpu_ms": 23.4,
+        "quadro_ms": 24.24,
+        "tris_k": 554
+      },
+      "sem_agua": {
+        "cpu_render_ms": 2.32,
+        "draws": 1258,
+        "gpu_ms": 24.57,
+        "quadro_ms": 25.48,
+        "tris_k": 552
+      },
+      "sem_glow": {
+        "cpu_render_ms": 2.33,
+        "draws": 1262,
+        "gpu_ms": 22.28,
+        "quadro_ms": 23.06,
+        "tris_k": 554
+      },
+      "sem_grama": {
+        "cpu_render_ms": 2.3,
+        "draws": 1240,
+        "gpu_ms": 21.38,
+        "quadro_ms": 22.22,
+        "tris_k": 433
+      },
+      "sem_neblina": {
+        "cpu_render_ms": 2.37,
+        "draws": 1262,
+        "gpu_ms": 23.99,
+        "quadro_ms": 24.9,
+        "tris_k": 554
+      },
+      "sem_objetos": {
+        "cpu_render_ms": 0.5,
+        "draws": 141,
+        "gpu_ms": 22.52,
+        "quadro_ms": 23.32,
+        "tris_k": 438
+      },
+      "sem_sombra": {
+        "cpu_render_ms": 2.24,
+        "draws": 1231,
+        "gpu_ms": 22.54,
+        "quadro_ms": 23.35,
+        "tris_k": 432
+      },
+      "sem_ssao": {
+        "cpu_render_ms": 2.34,
+        "draws": 1262,
+        "gpu_ms": 24.59,
+        "quadro_ms": 25.45,
+        "tris_k": 554
+      },
+      "sem_terreno": {
+        "cpu_render_ms": 2.29,
+        "draws": 1223,
+        "gpu_ms": 15.14,
+        "quadro_ms": 15.97,
+        "tris_k": 239
+      },
+      "so_ceu": {
+        "cpu_render_ms": 0.34,
+        "draws": 80,
+        "gpu_ms": 6.67,
+        "quadro_ms": 7.41,
+        "tris_k": 3
+      },
+      "terreno_malha_32": {
+        "cpu_render_ms": 2.35,
+        "draws": 1268,
+        "gpu_ms": 23.22,
+        "quadro_ms": 24.15,
+        "tris_k": 414
+      },
+      "terreno_sem_sombra": {
+        "cpu_render_ms": 2.33,
+        "draws": 1248,
+        "gpu_ms": 23.61,
+        "quadro_ms": 24.4,
+        "tris_k": 434
+      },
+      "vazio_cor_lisa": {
+        "cpu_render_ms": 0.34,
+        "draws": 80,
+        "gpu_ms": 6.29,
+        "quadro_ms": 6.98,
+        "tris_k": 3
+      },
+      "vazio_sem_pos": {
+        "cpu_render_ms": 0.29,
+        "draws": 80,
+        "gpu_ms": 1.98,
+        "quadro_ms": 2.63,
+        "tris_k": 3
+      }
+    },
+    "floresta": {
+      "base": {
+        "cpu_render_ms": 2.32,
+        "draws": 1248,
+        "gpu_ms": 31.77,
+        "quadro_ms": 32.65,
+        "tris_k": 914
+      },
+      "escala_50": {
+        "cpu_render_ms": 2.31,
+        "draws": 1248,
+        "gpu_ms": 22.9,
+        "quadro_ms": 23.73,
+        "tris_k": 914
+      },
+      "glow_sem_bicubico": {
+        "cpu_render_ms": 2.31,
+        "draws": 1248,
+        "gpu_ms": 30.88,
+        "quadro_ms": 31.79,
+        "tris_k": 914
+      },
+      "sem_agua": {
+        "cpu_render_ms": 2.3,
+        "draws": 1245,
+        "gpu_ms": 31.77,
+        "quadro_ms": 32.68,
+        "tris_k": 914
+      },
+      "sem_glow": {
+        "cpu_render_ms": 2.29,
+        "draws": 1248,
+        "gpu_ms": 29.25,
+        "quadro_ms": 30.03,
+        "tris_k": 914
+      },
+      "sem_grama": {
+        "cpu_render_ms": 2.27,
+        "draws": 1227,
+        "gpu_ms": 25.35,
+        "quadro_ms": 26.19,
+        "tris_k": 664
+      },
+      "sem_neblina": {
+        "cpu_render_ms": 2.33,
+        "draws": 1248,
+        "gpu_ms": 31.57,
+        "quadro_ms": 32.48,
+        "tris_k": 914
+      },
+      "sem_objetos": {
+        "cpu_render_ms": 0.43,
+        "draws": 88,
+        "gpu_ms": 25.23,
+        "quadro_ms": 26.02,
+        "tris_k": 576
+      },
+      "sem_sombra": {
+        "cpu_render_ms": 2.16,
+        "draws": 1142,
+        "gpu_ms": 28.93,
+        "quadro_ms": 29.71,
+        "tris_k": 718
+      },
+      "sem_ssao": {
+        "cpu_render_ms": 2.33,
+        "draws": 1248,
+        "gpu_ms": 32.0,
+        "quadro_ms": 32.88,
+        "tris_k": 914
+      },
+      "sem_terreno": {
+        "cpu_render_ms": 2.26,
+        "draws": 1213,
+        "gpu_ms": 25.76,
+        "quadro_ms": 26.61,
+        "tris_k": 590
+      },
+      "so_ceu": {
+        "cpu_render_ms": 0.28,
+        "draws": 32,
+        "gpu_ms": 6.92,
+        "quadro_ms": 7.63,
+        "tris_k": 2
+      },
+      "terreno_malha_32": {
+        "cpu_render_ms": 2.33,
+        "draws": 1254,
+        "gpu_ms": 30.47,
+        "quadro_ms": 31.37,
+        "tris_k": 759
+      },
+      "terreno_sem_sombra": {
+        "cpu_render_ms": 2.31,
+        "draws": 1235,
+        "gpu_ms": 30.76,
+        "quadro_ms": 31.58,
+        "tris_k": 765
+      },
+      "vazio_cor_lisa": {
+        "cpu_render_ms": 0.27,
+        "draws": 32,
+        "gpu_ms": 6.54,
+        "quadro_ms": 7.24,
+        "tris_k": 2
+      },
+      "vazio_sem_pos": {
+        "cpu_render_ms": 0.27,
+        "draws": 32,
+        "gpu_ms": 1.98,
+        "quadro_ms": 2.61,
+        "tris_k": 2
+      }
+    }
+  },
+  "ram_static_peak_mb": 261.3,
+  "renderer": "forward_plus",
+  "resolution": "(1280.0, 720.0)",
+  "spikes_over_40ms": [],
+  "streamer": {
+    "builds": 228,
+    "frame_work_ms": 0.011,
+    "last_build_ms": 10.254,
+    "loading": 0,
+    "max_build_ms": 34.223,
+    "max_data_get_ms": 0.083,
+    "max_frame_work_ms": 12.774,
+    "max_scan_ms": 1.229,
+    "max_unload_ms": 0.008,
+    "queue": 0,
+    "unloads": 46
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 25,
+  "vram_peak_mb": 423.7
+}

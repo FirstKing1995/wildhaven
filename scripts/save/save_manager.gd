@@ -7,7 +7,11 @@ extends Node
 ## user://saves/slot_1_bak/   copia do save anterior
 
 const SAVE_VERSION := 2
-const GAME_VERSION := "0.2.0-fase2"
+const GAME_VERSION := "0.2.1-fase2"
+## Versao do mundo gerado (tools/bake_world.gd). Quando o mundo e regerado, os objetos mudam
+## de indice: as mudancas salvas nas celulas deixam de valer e sao descartadas (o jogador,
+## o tempo de jogo e as descobertas continuam).
+const WORLD_VERSION := 3
 
 var slot_name: String = "slot_1"
 var play_seconds: float = 0.0
@@ -42,6 +46,7 @@ func save_game(full: bool = false) -> Dictionary:
 	var meta := {
 		"save_version": SAVE_VERSION,
 		"game_version": GAME_VERSION,
+		"world_version": WORLD_VERSION,
 		"updated": Time.get_datetime_string_from_system(),
 		"play_seconds": play_seconds,
 	}
@@ -97,7 +102,10 @@ func _load_from(dir: String) -> Dictionary:
 	WorldState.clear_all()
 	var cells_dir := dir.path_join("cells")
 	var count := 0
-	for f in DirAccess.get_files_at(cells_dir):
+	var same_world := int(meta.get("world_version", 2)) == WORLD_VERSION
+	if not same_world:
+		push_warning("Mundo regerado desde este save: mudancas nas celulas descartadas.")
+	for f in (DirAccess.get_files_at(cells_dir) if same_world else PackedStringArray()):
 		if not f.ends_with(".json"):
 			continue
 		var c: Variant = _read_json(cells_dir.path_join(f))
@@ -112,7 +120,7 @@ func _load_from(dir: String) -> Dictionary:
 		p.load_state(player)
 	for n in get_tree().get_nodes_in_group(&"persist_world"):
 		n.load_state(world.get(n.persist_key(), {}))
-	return {"ok": true, "cells": count, "save_version": version}
+	return {"ok": true, "cells": count, "save_version": version, "world_reset": not same_world}
 
 
 func _player_state() -> Dictionary:

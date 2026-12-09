@@ -36,6 +36,7 @@ func _ready() -> void:
 	gq.sun = $Sol
 	gq.env = $Ambiente.environment
 	gq.streamer = $Mundo
+	gq.terrain = terrain
 	add_child(gq)
 	var grass := GrassField.new()
 	grass.name = "Grama"

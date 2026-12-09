@@ -35,6 +35,34 @@ Regra: só copiamos **ideias técnicas**, nunca código, arte ou nomes de mods e
 3. Cor por estação do ano usando o mesmo vento global e uma variável de "estação".
 4. Rever o pico de montagem de células no voo de teste.
 
+## Segunda rodada (09/12/2026): rumo a 60 FPS
+
+Pedido: "Skyrim e GTA V têm muito mais vegetação e rodam no meu PC; meta 60 FPS; floresta mais densa; não fritar a placa".
+Método: novo teste `--bench=perfil` para em duas vistas fixas (campo e floresta) e mede o tempo da placa de vídeo desligando uma coisa por vez. Sem medir, a gente otimiza no chute.
+
+### O que o perfil achou (R7 240, Média, antes → depois)
+
+| Achado | Custo antes | Correção | Ideia de onde |
+|---|---|---|---|
+| Texturas do pacote sem mipmaps e sem compressão | floresta 56 ms → 31 ms | mipmaps + compressão VRAM (S3TC) nas 20 texturas | regra básica de todo jogo (Skyrim usa DDS com mipmaps) |
+| Sombras das árvores detalhadas | ~110 ms na floresta | a árvore de perto é desenhada sem sombra e a versão simples (18% dos triângulos) projeta a sombra | "shadow proxy" de GTA V e LODs do Skyrim |
+| Plantas pequenas com sombra | parte do acima | samambaia, arbusto, junco e galho sem sombra | Skyrim: grama e arbusto não projetam sombra por padrão |
+| Nuvens calculadas pixel a pixel | 8 ms | textura de ruído feita uma vez | céu de qualquer jogo |
+| Inversão de matriz por vértice no vento | ~2 ms | conta equivalente barata | — |
+| Brilho (glow) bicúbico | ~1,2 ms | só no Alto e Ultra | — |
+| Terreno: malha e sombra | ~1 ms cada | malha 32 e sem sombra no Baixo e Médio | — |
+| Renderizador "Mobile" do Godot | campo igual, floresta 88 ms | **não usar**: sem pré-passagem de profundidade, folhas desenham várias vezes | — |
+
+Por que Skyrim e GTA V rodam bem com tanta vegetação: texturas comprimidas com mipmaps, sombra só perto e com malhas simples, árvores de longe como imagem (LOD), grama simples e sem sombra, e efeitos de tela baratos. Agora o WILDHAVEN segue as mesmas regras.
+
+### Assets de mods
+Modelos e texturas de mods do Skyrim, Minecraft e GTA **não podem** ir para o jogo: quase todos proíbem uso fora do jogo original (e muitos usam arte da própria Bethesda). Usamos só as **técnicas** (ideias), e os modelos vêm de pacotes CC0 (Quaternius) ou do Blender.
+
+### Proteção da placa de vídeo
+- Limite de FPS (padrão 60, opção no menu Esc): a placa não trabalha além do necessário (menus a 1000 FPS são o que mais esquenta placa à toa).
+- Fora de foco (alt+tab), o jogo cai para 15 FPS.
+- Placas de vídeo têm proteção própria de temperatura; o limite é para ruído, consumo e conforto.
+
 ## Fontes
 
 - Godot 4.7, desempenho 3D: https://docs.godotengine.org/en/4.7/tutorials/performance/optimizing_3d_performance.html

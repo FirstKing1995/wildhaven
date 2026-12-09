@@ -14,6 +14,7 @@ mesh_offset_y = 0.0
 near_end = 40.0
 far_end = 90.0
 cast_shadows_near = false
+cast_shadows_mid = false
 cast_shadows_far = false
 visible_distant = false
 has_collision = true

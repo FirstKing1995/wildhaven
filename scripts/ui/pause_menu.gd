@@ -141,6 +141,19 @@ func _quality(parent: Control) -> void:
 	opt.item_selected.connect(func(i: int): GameSettings.set_option(&"quality", i))
 	row.add_child(opt)
 	parent.add_child(row)
+	# Limite de FPS: protege a placa de video de trabalhar alem do necessario.
+	var row2 := HBoxContainer.new()
+	var label2 := Label.new()
+	label2.text = "Limite de FPS"
+	label2.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row2.add_child(label2)
+	var fps := OptionButton.new()
+	for v: int in GameSettings.FPS_OPTIONS:
+		fps.add_item("Sem limite" if v == 0 else str(v))
+	fps.selected = maxi(GameSettings.FPS_OPTIONS.find(GameSettings.max_fps), 0)
+	fps.item_selected.connect(func(i: int): GameSettings.set_option(&"max_fps", GameSettings.FPS_OPTIONS[i]))
+	row2.add_child(fps)
+	parent.add_child(row2)
 
 
 func _check(parent: Control, text: String, option: StringName) -> void:

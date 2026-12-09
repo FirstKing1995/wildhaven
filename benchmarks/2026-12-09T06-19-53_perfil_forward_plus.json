@@ -1,0 +1,185 @@
+{
+  "adapter": "AMD Radeon R7 200 Series",
+  "date": "2026-12-09T06:16:41",
+  "mode": "perfil",
+  "perfil": {
+    "campo": {
+      "base": {
+        "cpu_render_ms": 2.44,
+        "draws": 1276,
+        "gpu_ms": 31.57,
+        "quadro_ms": 32.8,
+        "tris_k": 599
+      },
+      "escala_50": {
+        "cpu_render_ms": 2.46,
+        "draws": 1276,
+        "gpu_ms": 22.45,
+        "quadro_ms": 23.41,
+        "tris_k": 599
+      },
+      "sem_agua": {
+        "cpu_render_ms": 2.39,
+        "draws": 1272,
+        "gpu_ms": 31.48,
+        "quadro_ms": 32.58,
+        "tris_k": 598
+      },
+      "sem_glow": {
+        "cpu_render_ms": 2.42,
+        "draws": 1276,
+        "gpu_ms": 29.3,
+        "quadro_ms": 30.31,
+        "tris_k": 599
+      },
+      "sem_grama": {
+        "cpu_render_ms": 2.39,
+        "draws": 1254,
+        "gpu_ms": 27.96,
+        "quadro_ms": 28.93,
+        "tris_k": 478
+      },
+      "sem_neblina": {
+        "cpu_render_ms": 2.46,
+        "draws": 1276,
+        "gpu_ms": 30.9,
+        "quadro_ms": 32.03,
+        "tris_k": 599
+      },
+      "sem_objetos": {
+        "cpu_render_ms": 0.55,
+        "draws": 153,
+        "gpu_ms": 26.94,
+        "quadro_ms": 27.91,
+        "tris_k": 477
+      },
+      "sem_sombra": {
+        "cpu_render_ms": 2.33,
+        "draws": 1231,
+        "gpu_ms": 25.0,
+        "quadro_ms": 25.96,
+        "tris_k": 432
+      },
+      "sem_ssao": {
+        "cpu_render_ms": 2.43,
+        "draws": 1276,
+        "gpu_ms": 31.57,
+        "quadro_ms": 32.67,
+        "tris_k": 599
+      },
+      "sem_terreno": {
+        "cpu_render_ms": 2.41,
+        "draws": 1225,
+        "gpu_ms": 19.58,
+        "quadro_ms": 20.5,
+        "tris_k": 246
+      },
+      "so_ceu": {
+        "cpu_render_ms": 0.37,
+        "draws": 80,
+        "gpu_ms": 8.16,
+        "quadro_ms": 8.98,
+        "tris_k": 3
+      }
+    },
+    "floresta": {
+      "base": {
+        "cpu_render_ms": 3.0,
+        "draws": 1273,
+        "gpu_ms": 161.21,
+        "quadro_ms": 133.31,
+        "tris_k": 1158
+      },
+      "escala_50": {
+        "cpu_render_ms": 3.12,
+        "draws": 1273,
+        "gpu_ms": 138.97,
+        "quadro_ms": 133.44,
+        "tris_k": 1158
+      },
+      "sem_agua": {
+        "cpu_render_ms": 3.33,
+        "draws": 1270,
+        "gpu_ms": 161.03,
+        "quadro_ms": 133.2,
+        "tris_k": 1158
+      },
+      "sem_glow": {
+        "cpu_render_ms": 2.98,
+        "draws": 1273,
+        "gpu_ms": 158.75,
+        "quadro_ms": 133.44,
+        "tris_k": 1158
+      },
+      "sem_grama": {
+        "cpu_render_ms": 3.14,
+        "draws": 1252,
+        "gpu_ms": 153.93,
+        "quadro_ms": 133.17,
+        "tris_k": 908
+      },
+      "sem_neblina": {
+        "cpu_render_ms": 3.24,
+        "draws": 1273,
+        "gpu_ms": 160.1,
+        "quadro_ms": 133.33,
+        "tris_k": 1158
+      },
+      "sem_objetos": {
+        "cpu_render_ms": 0.47,
+        "draws": 103,
+        "gpu_ms": 29.29,
+        "quadro_ms": 30.42,
+        "tris_k": 615
+      },
+      "sem_sombra": {
+        "cpu_render_ms": 3.12,
+        "draws": 1142,
+        "gpu_ms": 51.46,
+        "quadro_ms": 52.56,
+        "tris_k": 718
+      },
+      "sem_ssao": {
+        "cpu_render_ms": 3.0,
+        "draws": 1273,
+        "gpu_ms": 161.14,
+        "quadro_ms": 133.3,
+        "tris_k": 1158
+      },
+      "sem_terreno": {
+        "cpu_render_ms": 3.18,
+        "draws": 1223,
+        "gpu_ms": 153.16,
+        "quadro_ms": 133.27,
+        "tris_k": 795
+      },
+      "so_ceu": {
+        "cpu_render_ms": 0.36,
+        "draws": 32,
+        "gpu_ms": 7.87,
+        "quadro_ms": 8.71,
+        "tris_k": 2
+      }
+    }
+  },
+  "ram_static_peak_mb": 252.0,
+  "renderer": "forward_plus",
+  "resolution": "(1280.0, 720.0)",
+  "spikes_over_40ms": [],
+  "streamer": {
+    "builds": 228,
+    "frame_work_ms": 0.738,
+    "last_build_ms": 10.97,
+    "loading": 0,
+    "max_build_ms": 30.8,
+    "max_data_get_ms": 0.073,
+    "max_frame_work_ms": 12.778,
+    "max_scan_ms": 1.258,
+    "max_unload_ms": 0.008,
+    "queue": 0,
+    "unloads": 46
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 25,
+  "vram_peak_mb": 467.2
+}

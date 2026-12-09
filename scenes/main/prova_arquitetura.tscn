@@ -6,8 +6,19 @@
 [ext_resource type="Script" path="res://scripts/debug/debug_hud.gd" id="4"]
 [ext_resource type="Shader" path="res://shaders/ceu.gdshader" id="5"]
 
+[sub_resource type="FastNoiseLite" id="ceu_ruido"]
+frequency = 0.012
+fractal_octaves = 5
+
+[sub_resource type="NoiseTexture2D" id="ceu_nuvens"]
+width = 512
+height = 512
+seamless = true
+noise = SubResource("ceu_ruido")
+
 [sub_resource type="ShaderMaterial" id="ceu_mat"]
 shader = ExtResource("5")
+shader_parameter/cloud_tex = SubResource("ceu_nuvens")
 
 [sub_resource type="Sky" id="ceu"]
 sky_material = SubResource("ceu_mat")

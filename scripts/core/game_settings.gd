@@ -17,8 +17,15 @@ var crouch_toggle: bool = false          # falso = segurar
 var run_toggle: bool = false             # falso = segurar
 var volume: float = 0.8
 var show_compass: bool = true
-## Qualidade grafica: 0 Baixo, 1 Medio, 2 Alto, 3 Ultra.
-var quality: int = 1
+## Qualidade grafica: 0 Baixo, 1 Medio, 2 Alto, 3 Ultra. Padrao Baixo: 60 FPS na R7 240 (09/12).
+var quality: int = 0
+## Limite de quadros por segundo (0 = sem limite). Protege a placa de video de trabalhar
+## a toa (menu, cenas leves) e mantem o ritmo estavel. Fora de foco, o jogo cai para 15.
+var max_fps: int = 60
+const FPS_OPTIONS := [30, 60, 90, 120, 0]
+const UNFOCUSED_FPS := 15
+## --sem-limite (testes de desempenho): sem limite nenhum, nem fora de foco.
+var _uncapped := false
 
 const QUALITY_NAMES := ["Baixo", "Medio", "Alto", "Ultra"]
 ## Quanto da distancia de detalhe completo de cada objeto vale em cada qualidade.
@@ -31,6 +38,10 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--qualidade="):
 			quality = clampi(int(a.get_slice("=", 1)), 0, 3)
+		elif a == "--sem-limite":
+			max_fps = 0
+			_uncapped = true
+	_apply_fps()
 
 
 func detail_scale() -> float:
@@ -52,6 +63,7 @@ func load_settings() -> void:
 	volume = clampf(cfg.get_value("som", "volume", volume), 0.0, 1.0)
 	show_compass = cfg.get_value("tela", "bussola", show_compass)
 	quality = clampi(cfg.get_value("tela", "qualidade", quality), 0, 3)
+	max_fps = int(cfg.get_value("tela", "limite_fps", max_fps))
 	_apply_volume()
 	changed.emit()
 
@@ -68,6 +80,7 @@ func save_settings() -> void:
 	cfg.set_value("som", "volume", volume)
 	cfg.set_value("tela", "bussola", show_compass)
 	cfg.set_value("tela", "qualidade", quality)
+	cfg.set_value("tela", "limite_fps", max_fps)
 	cfg.save(PATH)
 
 
@@ -75,9 +88,23 @@ func save_settings() -> void:
 func set_option(option: StringName, value: Variant) -> void:
 	set(option, value)
 	_apply_volume()
+	_apply_fps()
 	save_settings()
 	changed.emit()
 
 
 func _apply_volume() -> void:
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(volume, 0.0001)))
+
+
+func _apply_fps() -> void:
+	Engine.max_fps = max_fps
+
+
+func _notification(what: int) -> void:
+	if _uncapped:
+		return
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		Engine.max_fps = UNFOCUSED_FPS
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_apply_fps()

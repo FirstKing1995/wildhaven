@@ -1,0 +1,62 @@
+{
+  "adapter": "",
+  "date": "2026-12-09T07:21:54",
+  "enfeites": {
+    "flores": 1563
+  },
+  "enfeites_malhas": [
+    "trevo",
+    "pedrinha_1",
+    "pedrinha_2",
+    "cogumelo"
+  ],
+  "expected": {
+    "base_count": 1191,
+    "cell": [
+      10,
+      16
+    ],
+    "changed": {
+      "21626880": 3,
+      "21626881": 3,
+      "21626882": 3,
+      "21627274": -1,
+      "21627279": -1,
+      "21627303": -1
+    },
+    "placed": [
+      1,
+      2
+    ]
+  },
+  "failures": [],
+  "mode": "persist",
+  "pass": true,
+  "ram_static_peak_mb": 227.9,
+  "renderer": "forward_plus",
+  "resolution": "(64.0, 64.0)",
+  "round_trips": 10,
+  "save": {
+    "backup_ms": 0.548,
+    "cells_written": 1,
+    "ok": true,
+    "total_ms": 37.458
+  },
+  "spikes_over_40ms": [],
+  "streamer": {
+    "builds": 612,
+    "frame_work_ms": 16.203,
+    "last_build_ms": 16.182,
+    "loading": 0,
+    "max_build_ms": 26.164,
+    "max_data_get_ms": 0.114,
+    "max_frame_work_ms": 21.253,
+    "max_scan_ms": 0.697,
+    "max_unload_ms": 2.921,
+    "queue": 0,
+    "unloads": 569
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 25,
+  "vram_peak_mb": 0.0
+}

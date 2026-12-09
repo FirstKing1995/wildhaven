@@ -1,0 +1,37 @@
+{
+  "adapter": "",
+  "date": "2026-12-09T07:23:01",
+  "enfeites": {
+    "flores": 47
+  },
+  "enfeites_malhas": [
+    "trevo",
+    "pedrinha_1",
+    "pedrinha_2",
+    "cogumelo"
+  ],
+  "failures": [],
+  "mode": "persist_check",
+  "pass": true,
+  "player_carried": "{ &\"fibra\": 3, &\"pedra\": 4, &\"tora\": 9 }",
+  "ram_static_peak_mb": 225.9,
+  "renderer": "forward_plus",
+  "resolution": "(64.0, 64.0)",
+  "spikes_over_40ms": [],
+  "streamer": {
+    "builds": 112,
+    "frame_work_ms": 0.006,
+    "last_build_ms": 17.899,
+    "loading": 0,
+    "max_build_ms": 43.776,
+    "max_data_get_ms": 0.058,
+    "max_frame_work_ms": 0.829,
+    "max_scan_ms": 0.818,
+    "max_unload_ms": 0.0,
+    "queue": 0,
+    "unloads": 0
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 25,
+  "vram_peak_mb": 0.0
+}

@@ -3,6 +3,8 @@
 // - disco do sol com halo grande (o "brilho" dos shaders de Minecraft e do ENB);
 // - nuvens pintadas paradas (ruido em camadas, borda macia, base sombreada).
 // Nao usa TIME de proposito: assim o Godot nao recalcula a luz do ceu a cada quadro.
+// As nuvens vem de uma textura de ruido feita uma vez (cloud_tex): o ruido calculado
+// pixel a pixel custava 8 ms por quadro na R7 240 (perfil de 09/12).
 shader_type sky;
 
 uniform vec3 top_color : source_color = vec3(0.24, 0.45, 0.72);
@@ -14,31 +16,7 @@ uniform vec3 cloud_shade : source_color = vec3(0.62, 0.68, 0.80);
 uniform float cloud_cover : hint_range(0.0, 1.0) = 0.48;
 uniform float sun_size = 0.9995;
 uniform float halo = 0.45;
-
-float hash12(vec2 p) {
-	vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-	p3 += dot(p3, p3.yzx + 33.33);
-	return fract((p3.x + p3.y) * p3.z);
-}
-
-float vnoise(vec2 p) {
-	vec2 i = floor(p);
-	vec2 f = fract(p);
-	vec2 u = f * f * (3.0 - 2.0 * f);
-	return mix(mix(hash12(i), hash12(i + vec2(1.0, 0.0)), u.x),
-			mix(hash12(i + vec2(0.0, 1.0)), hash12(i + vec2(1.0, 1.0)), u.x), u.y);
-}
-
-float fbm(vec2 p) {
-	float v = 0.0;
-	float a = 0.5;
-	for (int i = 0; i < 5; i++) {
-		v += a * vnoise(p);
-		p = p * 2.03 + vec2(17.1, 9.3);
-		a *= 0.5;
-	}
-	return v;
-}
+uniform sampler2D cloud_tex : filter_linear_mipmap, repeat_enable;
 
 void sky() {
 	vec3 dir = EYEDIR;
@@ -56,8 +34,8 @@ void sky() {
 	// Nuvens (projecao num "teto" plano acima do jogador).
 	if (up > 0.02) {
 		vec2 uv = dir.xz / (up + 0.12) * 1.4;
-		float n = fbm(uv * 1.3 + vec2(3.0, 7.0));
-		float detail = fbm(uv * 4.0);
+		float n = texture(cloud_tex, uv * 0.13 + vec2(0.3, 0.7)).r;
+		float detail = texture(cloud_tex, uv * 0.4).r;
 		float shape = smoothstep(1.0 - cloud_cover, 1.0 - cloud_cover + 0.22, n + detail * 0.12);
 		// Base da nuvem mais escura e azulada, topo iluminado; borda brilha contra o sol.
 		float shade = smoothstep(0.0, 0.6, n - (1.0 - cloud_cover));

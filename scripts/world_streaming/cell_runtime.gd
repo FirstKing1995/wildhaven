@@ -233,7 +233,15 @@ func _build_chunk(chunk: int) -> void:
 		var ot := WorldObjectRegistry.get_type(t)
 		if level == Level.FULL:
 			var near_end := ot.near_end * GameSettings.detail_scale()
-			nodes.append(_make_mmi(ot.mesh_near, by_type[t], 0.0, near_end, ot.cast_shadows_near))
+			# Sombra por "procuracao" (truque de Skyrim e GTA V): a arvore de perto e desenhada
+			# sem sombra e a versao simples (18% dos triangulos) projeta a sombra no lugar dela.
+			# Perfil de 09/12: as sombras das arvores custavam ~110 ms na floresta (R7 240).
+			var proxy := ot.cast_shadows_near and ot.mesh_mid != null
+			nodes.append(_make_mmi(ot.mesh_near, by_type[t], 0.0, near_end, ot.cast_shadows_near and not proxy))
+			if proxy:
+				var p := _make_mmi(ot.mesh_mid, by_type[t], 0.0, near_end, true)
+				p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+				nodes.append(p)
 			var far_begin := near_end
 			if ot.mesh_mid != null and ot.mid_end > ot.near_end:
 				far_begin = ot.mid_end * GameSettings.detail_scale()

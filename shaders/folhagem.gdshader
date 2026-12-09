@@ -10,7 +10,7 @@ render_mode cull_disabled, depth_draw_opaque;
 // Mesmo vento da grama (rajadas que andam pelo mapa), definido em project.godot.
 global uniform vec4 wh_wind;   // xy = direcao, z = forca, w = velocidade
 
-uniform sampler2D albedo_tex : source_color, filter_linear_mipmap_anisotropic;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap;
 uniform float alpha_cut : hint_range(0.0, 1.0) = 0.45;
 uniform vec4 tint_bottom : source_color = vec4(0.55, 0.70, 0.62, 1.0);
 uniform vec4 tint_top : source_color = vec4(1.08, 1.04, 0.80, 1.0);
@@ -37,6 +37,13 @@ float vnoise(vec2 p) {
 			mix(hash12(i + vec2(0.0, 1.0)), hash12(i + vec2(1.0, 1.0)), u.x), u.y);
 }
 
+// Mundo -> modelo sem inverter a matriz (caro por vertice). Vale para rotacao + escala
+// por eixo, que e o caso de todas as instancias do jogo.
+vec3 to_local(mat4 m, vec3 w) {
+	mat3 r = mat3(m);
+	return (transpose(r) * w) / vec3(dot(r[0], r[0]), dot(r[1], r[1]), dot(r[2], r[2]));
+}
+
 void vertex() {
 	vec3 world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	vec3 origin = MODEL_MATRIX[3].xyz;
@@ -50,7 +57,7 @@ void vertex() {
 	float fl = sin(t * 6.0 + world.x * 2.1 + world.z * 1.7 + world.y * 1.3) * flutter * h01;
 	// O balanco e aplicado no espaco do mundo e trazido de volta ao espaco do modelo.
 	vec3 offset_world = vec3(sway.x + fl, fl * 0.5, sway.y + fl);
-	VERTEX += (inverse(MODEL_MATRIX) * vec4(offset_world, 0.0)).xyz;
+	VERTEX += to_local(MODEL_MATRIX, offset_world);
 }
 
 void fragment() {

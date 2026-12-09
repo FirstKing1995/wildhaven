@@ -128,3 +128,16 @@ Notas:
 - Média ficou quase igual à de 08/12 (32,5 andando) com muito mais grama: o FSR pagou a grama.
 - Neblina volumétrica custa ~2 ms nesta placa.
 - Alta caiu de 22 para 18 FPS pela grama mais densa (850 tufos de 14 folhas por ladrilho perto). Alta é para placas melhores.
+
+## 09/12/2026 (tarde) — Perfil por partes e otimização, R7 240, janela 1280x720, Forward+
+Novo teste `--bench=perfil` (tempo da placa de vídeo por parte, desligando uma coisa por vez). Achados e correções em `PESQUISA_VISUAL.md`.
+Mundo regerado: 539 mil objetos (floresta ~1,6x mais densa), flores, trevos, pedrinhas e cogumelos junto da grama.
+
+Tempo da placa na vista da floresta (Média): 161 ms → 31 ms. Maiores ganhos: texturas com mipmaps e compressão (−25 ms), sombra por versão simples das árvores (−100 ms).
+
+| Qualidade | Parado | Andando (média / 1% baixo) | Voo 60 m/s (média / 1% baixo) |
+|---|---|---|---|
+| Baixo (padrão) | 71,5 | 65,8 / 60,0 | 66,0 / 48,0 |
+| Média | 41,4 | 38,1 / 35,2 | 47,4 / 38,2 |
+
+Medido com `--sem-limite`. No jogo normal há limite de 60 FPS (opção no menu Esc) e 15 FPS fora de foco.

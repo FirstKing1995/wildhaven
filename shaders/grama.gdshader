@@ -42,6 +42,13 @@ float vnoise(vec2 p) {
 			mix(hash12(i + vec2(0.0, 1.0)), hash12(i + vec2(1.0, 1.0)), u.x), u.y);
 }
 
+// Mundo -> modelo sem inverter a matriz (caro por vertice). Vale para rotacao + escala
+// por eixo, que e o caso de todas as instancias do jogo.
+vec3 to_local(mat4 m, vec3 w) {
+	mat3 r = mat3(m);
+	return (transpose(r) * w) / vec3(dot(r[0], r[0]), dot(r[1], r[1]), dot(r[2], r[2]));
+}
+
 void vertex() {
 	tip = UV.y;
 	vec3 origin = MODEL_MATRIX[3].xyz;
@@ -70,10 +77,10 @@ void vertex() {
 	off += vec3(pdir.x, -0.55, pdir.y) * push * 0.45;
 
 	off *= tip * tip;
-	VERTEX += (inverse(MODEL_MATRIX) * vec4(off, 0.0)).xyz;
+	VERTEX += to_local(MODEL_MATRIX, off);
 
 	// Normal arredondada misturada com "para cima": volume sem lado escuro.
-	vec3 up = (inverse(MODEL_MATRIX) * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
+	vec3 up = to_local(MODEL_MATRIX, vec3(0.0, 1.0, 0.0));
 	NORMAL = normalize(mix(NORMAL, normalize(up), 0.55));
 }
 
@@ -85,7 +92,7 @@ void fragment() {
 	// Ponta clareia quando a rajada passa (onda visivel no campo).
 	c *= 1.0 + gust_v * 0.22 * tip;
 	// Base escura: sombra de contato barata.
-	c *= mix(0.55, 1.0, smoothstep(0.0, 0.45, tip));
+	c *= mix(0.68, 1.0, smoothstep(0.0, 0.45, tip));
 	// Longe, funde com o chao para nao haver borda.
 	ALBEDO = mix(c, ground * 0.9, far01 * 0.6);
 	ROUGHNESS = 0.85;

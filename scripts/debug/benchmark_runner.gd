@@ -72,6 +72,8 @@ func _run() -> void:
 			result.merge(await _persist_check())
 		"descobertas":
 			result.merge(await _discoveries())
+		"perfil":
+			result.merge(await PerfProfile.new().run(self, main))
 		"movimento":
 			result.merge(await MovementTest.new().run(self, _player))
 		"foto":
@@ -99,6 +101,8 @@ func _run() -> void:
 	result["vram_peak_mb"] = snappedf(_vram_peak / 1048576.0, 0.1)
 	result["streamer"] = _streamer.stats.duplicate()
 	result["spikes_over_40ms"] = _spikes
+	result["enfeites"] = GrassField.detail_counts
+	result["enfeites_malhas"] = main.get_node("Grama")._detail_meshes.keys()
 	_write(result)
 	get_tree().quit()
 
