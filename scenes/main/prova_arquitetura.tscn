@@ -4,25 +4,21 @@
 [ext_resource type="Script" path="res://scripts/world_streaming/world_streamer.gd" id="2"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="3"]
 [ext_resource type="Script" path="res://scripts/debug/debug_hud.gd" id="4"]
+[ext_resource type="Shader" path="res://shaders/ceu.gdshader" id="5"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ceu_mat"]
-sky_top_color = Color(0.3, 0.52, 0.74, 1)
-sky_horizon_color = Color(0.74, 0.84, 0.86, 1)
-sky_curve = 0.12
-ground_bottom_color = Color(0.2, 0.26, 0.24, 1)
-ground_horizon_color = Color(0.74, 0.84, 0.86, 1)
-sun_angle_max = 18.0
-sun_curve = 0.08
+[sub_resource type="ShaderMaterial" id="ceu_mat"]
+shader = ExtResource("5")
 
 [sub_resource type="Sky" id="ceu"]
 sky_material = SubResource("ceu_mat")
+radiance_size = 2
 
 [sub_resource type="Environment" id="ambiente"]
 background_mode = 2
 sky = SubResource("ceu")
 ambient_light_source = 3
-ambient_light_color = Color(0.62, 0.74, 0.86, 1)
-ambient_light_sky_contribution = 0.75
+ambient_light_color = Color(0.56, 0.68, 0.9, 1)
+ambient_light_sky_contribution = 0.6
 ambient_light_energy = 1.1
 tonemap_mode = 4
 tonemap_white = 6.0
@@ -35,9 +31,9 @@ glow_strength = 0.9
 glow_bloom = 0.06
 glow_blend_mode = 1
 fog_enabled = true
-fog_light_color = Color(0.62, 0.77, 0.75, 1)
+fog_light_color = Color(0.6, 0.74, 0.84, 1)
 fog_light_energy = 1.0
-fog_sun_scatter = 0.25
+fog_sun_scatter = 0.4
 fog_density = 0.0016
 fog_aerial_perspective = 0.35
 fog_sky_affect = 0.35
@@ -52,8 +48,8 @@ script = ExtResource("1")
 environment = SubResource("ambiente")
 
 [node name="Sol" type="DirectionalLight3D" parent="."]
-light_color = Color(1, 0.9, 0.74, 1)
-light_energy = 1.35
+light_color = Color(1, 0.86, 0.66, 1)
+light_energy = 1.5
 shadow_enabled = true
 shadow_blur = 1.5
 directional_shadow_mode = 2

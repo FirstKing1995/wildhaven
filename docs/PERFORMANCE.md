@@ -113,3 +113,18 @@ Notas:
 - O voo (ferramenta de teste, 60 m/s) monta muitas células por segundo; andando não há quadro acima de 50 ms na Média.
 - MSAA deixava blocos pretos na tela nesta placa: trocado por FXAA.
 - Qualidade padrão no primeiro uso: **Média** (o jogador sobe no menu Esc). Recomendação para a R7 240: Média. Alta e Ultra são para placas melhores (a medir quando houver outra máquina).
+
+## 09/12/2026 — Grama densa, céu pintado, FSR, R7 240, janela 1280x720, Forward+
+Grama ~4x mais densa (dois anéis: tufo cheio perto, tufo leve longe), vento em rajadas, céu pintado, luz azulada.
+Render em escala com FSR 1: Baixo 67%, Médio 85%, Alto e Ultra 100%. Neblina volumétrica no Alto e Ultra.
+
+| Qualidade | Parado | Andando (média / 1% baixo) | Triângulos | VRAM |
+|---|---|---|---|---|
+| Média (85% + FSR) | 31,6 | 29,8 / 20,5 | ~0,6 mi | 419 MB |
+| Alta, com volumétrica | 18,9 | 18,2 / 14,7 | ~0,9 mi | 431 MB |
+| Alta, sem volumétrica | 19,7 | 18,9 / 15,1 | ~0,9 mi | 431 MB |
+
+Notas:
+- Média ficou quase igual à de 08/12 (32,5 andando) com muito mais grama: o FSR pagou a grama.
+- Neblina volumétrica custa ~2 ms nesta placa.
+- Alta caiu de 22 para 18 FPS pela grama mais densa (850 tufos de 14 folhas por ladrilho perto). Alta é para placas melhores.

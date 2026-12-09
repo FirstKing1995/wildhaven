@@ -11,6 +11,14 @@ const SSAO := [false, false, true, true]
 const GLOW := [false, true, true, true]
 ## Suavizacao de bordas. MSAA gerou blocos pretos na R7 240 (08/12); FXAA e leve e seguro.
 const FXAA := [false, true, true, true]
+## Escala de render: o 3D e desenhado menor e ampliado com AMD FSR 1 (ideia do "Skyrim
+## Upscaler"). Interface e texto continuam nitidos. 1.0 = resolucao cheia.
+const RENDER_SCALE := [0.67, 0.85, 1.0, 1.0]
+## Luz rebatida entre superficies (SSIL): so no Ultra, e pesada para placas fracas.
+const SSIL := [false, false, false, true]
+## Neblina volumetrica: raios de sol entre as arvores. Cara: so Alto e Ultra.
+const VOLUMETRIC := [false, false, true, true]
+const VOLUMETRIC_SIZE := [64, 64, 64, 128]
 
 var sun: DirectionalLight3D
 var env: Environment
@@ -39,6 +47,24 @@ func apply() -> void:
 	if env:
 		env.ssao_enabled = SSAO[q]
 		env.glow_enabled = GLOW[q]
-	get_viewport().screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if FXAA[q] else Viewport.SCREEN_SPACE_AA_DISABLED
+		env.ssil_enabled = SSIL[q]
+		var vol: bool = VOLUMETRIC[q] and not OS.get_cmdline_user_args().has("--sem-volumetrica")
+		env.volumetric_fog_enabled = vol
+		if vol:
+			env.volumetric_fog_density = 0.0025
+			env.volumetric_fog_albedo = Color(0.9, 0.93, 1.0)
+			env.volumetric_fog_anisotropy = 0.55
+			env.volumetric_fog_length = 90.0
+			env.volumetric_fog_detail_spread = 2.0
+			env.volumetric_fog_ambient_inject = 0.5
+			env.volumetric_fog_sky_affect = 0.0
+			RenderingServer.environment_set_volumetric_fog_volume_size(VOLUMETRIC_SIZE[q], 48)
+		if sun:
+			sun.light_volumetric_fog_energy = 1.4
+	var vp := get_viewport()
+	vp.scaling_3d_scale = RENDER_SCALE[q]
+	vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR if RENDER_SCALE[q] < 0.999 else Viewport.SCALING_3D_MODE_BILINEAR
+	vp.fsr_sharpness = 0.35
+	vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if FXAA[q] else Viewport.SCREEN_SPACE_AA_DISABLED
 	if not first and streamer and streamer.has_method("reload_all"):
 		streamer.reload_all()

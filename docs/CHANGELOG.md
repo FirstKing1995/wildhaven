@@ -1,5 +1,14 @@
 # WILDHAVEN — Changelog
 
+## 09/12/2026 — Grama densa, céu pintado e luz (pesquisa de mods)
+- Pesquisa em `PESQUISA_VISUAL.md`: ideias de Ghost of Tsushima, mods de Skyrim (grama, cache, DynDOLOD, Upscaler, Community Shaders) e shaders de Minecraft.
+- Grama: dois anéis (tufo cheio de 14 folhas perto, tufo leve longe), ~4x mais densa, manchas altas e secas por ruído, normal arredondada, base escura, cor que funde com o chão ao longe.
+- Vento global (`wh_wind`) com rajadas que correm pelo campo, usado pela grama e pelas árvores. A grama se abre onde o jogador pisa (`wh_player_pos`).
+- Céu pintado (`shaders/ceu.gdshader`): degradê, halo do sol, lado do sol mais quente, nuvens paradas.
+- Luz ambiente azulada e sol mais quente (sombra fria, luz quente, como nas referências).
+- Qualidade: escala de render com FSR 1 (Baixo 67%, Médio 85%), SSIL no Ultra, neblina volumétrica no Alto e Ultra. Teste: `--sem-volumetrica`.
+- `docs/.gdignore`: o Godot não importa mais as imagens da documentação.
+
 ## 08/12/2026 (noite) — Fase 2: visual novo (bonito acima de leve)
 - Direção nova do usuário: o jogo é instalado e pode ser pesado. Direção de arte em `DIRECAO_DE_ARTE.md` (a partir de 4 referências).
 - Pacote CC0 **Stylized Nature MegaKit** (Quaternius) em `assets/terceiros/quaternius_nature`: 4 pinheiros, 4 folhosas, 3 pedras, 2 arbustos e samambaia.

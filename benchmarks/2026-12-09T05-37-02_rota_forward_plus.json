@@ -1,0 +1,452 @@
+{
+  "adapter": "AMD Radeon R7 200 Series",
+  "andando": {
+    "draw_calls_last": 1305.0,
+    "fps_1pct_low": 15.1,
+    "fps_avg": 18.9,
+    "frame_ms_avg": 52.91,
+    "frame_ms_p99": 66.12,
+    "frame_ms_worst": 66.67,
+    "frames": 567,
+    "frames_over_50ms": 402,
+    "primitives_last": 932980.0
+  },
+  "date": "2026-12-09T05:30:01",
+  "mode": "rota",
+  "parado": {
+    "draw_calls_last": 1227.0,
+    "fps_1pct_low": 17.3,
+    "fps_avg": 19.7,
+    "frame_ms_avg": 50.66,
+    "frame_ms_p99": 57.79,
+    "frame_ms_worst": 58.44,
+    "frames": 394,
+    "frames_over_50ms": 199,
+    "primitives_last": 848765.0
+  },
+  "ram_static_peak_mb": 275.2,
+  "renderer": "forward_plus",
+  "resolution": "(1280.0, 720.0)",
+  "spikes_over_40ms": [
+    {
+      "builds_delta": 0,
+      "ms": 51.4,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.012,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 51.5,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.008,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 54.6,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 51.8,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.008,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 51.9,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.655,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 50.0,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 50.0,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.018,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 50.0,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 50.0,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.008,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 50.0,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.661,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.7,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.008,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.6,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.008,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.6,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.6,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.6,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.008,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.8,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 50.8,
+      "stream_prev_ms": 0.585,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.9,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 49.2,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 49.2,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.8,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 49.1,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.008,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 49.3,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.564,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.9,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.008,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.8,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 49.5,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.008,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.7,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.6,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.6,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.685,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.6,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.008,
+      "unloads_delta": 0
+    },
+    {
+      "builds_delta": 0,
+      "ms": 48.6,
+      "physics_ms": 0.2,
+      "pos": [
+        2560,
+        54,
+        4520
+      ],
+      "process_ms": 54.3,
+      "stream_prev_ms": 0.007,
+      "unloads_delta": 0
+    }
+  ],
+  "streamer": {
+    "builds": 1553,
+    "frame_work_ms": 3.463,
+    "last_build_ms": 2.314,
+    "loading": 5,
+    "max_build_ms": 11.48,
+    "max_data_get_ms": 7.147,
+    "max_frame_work_ms": 12.84,
+    "max_scan_ms": 1.607,
+    "max_unload_ms": 1.535,
+    "queue": 71,
+    "unloads": 637
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 25,
+  "voo": {
+    "distance_m": 22129,
+    "draw_calls_last": 610.0,
+    "fps_1pct_low": 7.6,
+    "fps_avg": 14.6,
+    "frame_ms_avg": 68.61,
+    "frame_ms_p99": 131.29,
+    "frame_ms_worst": 145.89,
+    "frames": 5381,
+    "frames_over_50ms": 3936,
+    "primitives_last": 520718.0,
+    "streamer_max_build_ms": 11.48,
+    "streamer_max_frame_work_ms": 12.84
+  },
+  "vram_peak_mb": 422.5
+}

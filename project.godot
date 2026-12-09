@@ -39,3 +39,14 @@ EventBus="*res://scripts/core/event_bus.gd"
 GameSettings="*res://scripts/core/game_settings.gd"
 WorldState="*res://scripts/save/world_state.gd"
 SaveManager="*res://scripts/save/save_manager.gd"
+
+[shader_globals]
+
+wh_player_pos={
+"type": "vec3",
+"value": Vector3(0, -1000, 0)
+}
+wh_wind={
+"type": "vec4",
+"value": Vector4(0.8, 0.6, 1, 1)
+}
