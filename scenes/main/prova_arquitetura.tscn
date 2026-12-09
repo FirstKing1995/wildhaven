@@ -37,6 +37,7 @@ directional_shadow_max_distance = 120.0
 
 [node name="Terrain3D" type="Terrain3D" parent="."]
 data_directory = "res://world/terrain/data"
+vertex_spacing = 2.0
 free_editor_textures = false
 
 [node name="Mundo" type="Node3D" parent="." node_paths=PackedStringArray("target")]

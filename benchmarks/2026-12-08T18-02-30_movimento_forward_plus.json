@@ -1,0 +1,112 @@
+{
+  "adapter": "",
+  "checks": [
+    {
+      "esperado": 4.0,
+      "nome": "andar_m_s",
+      "ok": true,
+      "valor": 4.01
+    },
+    {
+      "esperado": 7.0,
+      "nome": "correr_m_s",
+      "ok": true,
+      "valor": 7.0
+    },
+    {
+      "esperado": 2.0,
+      "nome": "agachado_m_s",
+      "ok": true,
+      "valor": 1.99
+    },
+    {
+      "esperado": 1.1,
+      "nome": "pulo_altura_m",
+      "ok": true,
+      "valor": 1.14
+    },
+    {
+      "esperado": "sobe 0.3",
+      "nome": "degrau_30cm",
+      "ok": true,
+      "valor": 0.3
+    },
+    {
+      "esperado": "nao sobe 0.6",
+      "nome": "degrau_60cm",
+      "ok": true,
+      "valor": 0.0
+    },
+    {
+      "esperado": "sobe 1.25",
+      "nome": "escada_5x25cm",
+      "ok": true,
+      "valor": 1.25
+    },
+    {
+      "esperado": "sobe 2.0",
+      "nome": "rampa_30graus",
+      "ok": true,
+      "valor": 2.0
+    },
+    {
+      "esperado": "nao sobe 2.0",
+      "nome": "rampa_55graus",
+      "ok": true,
+      "valor": 0.26
+    },
+    {
+      "esperado": true,
+      "nome": "teto_continua_agachado",
+      "ok": true,
+      "valor": true
+    },
+    {
+      "esperado": false,
+      "nome": "teto_levanta_depois",
+      "ok": true,
+      "valor": false
+    },
+    {
+      "esperado": "> 6",
+      "nome": "queda_aterrissou_m_s",
+      "ok": true,
+      "valor": 10.31
+    },
+    {
+      "esperado": ">= 4",
+      "nome": "passos_tocados",
+      "ok": true,
+      "valor": 10
+    },
+    {
+      "esperado": "rocha",
+      "nome": "passos_superficie",
+      "ok": true,
+      "valor": "rocha"
+    }
+  ],
+  "date": "2026-12-08T18:01:53",
+  "mode": "movimento",
+  "pass": true,
+  "ram_static_peak_mb": 132.9,
+  "renderer": "forward_plus",
+  "resolution": "(64.0, 64.0)",
+  "spikes_over_40ms": [],
+  "streamer": {
+    "builds": 114,
+    "frame_work_ms": 0.005,
+    "last_build_ms": 4.681,
+    "loading": 0,
+    "max_build_ms": 47.103,
+    "max_data_get_ms": 0.57,
+    "max_frame_work_ms": 9.843,
+    "max_scan_ms": 1.866,
+    "max_unload_ms": 0.0,
+    "queue": 0,
+    "unloads": 0
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 25,
+  "vram_peak_mb": 0.0
+}

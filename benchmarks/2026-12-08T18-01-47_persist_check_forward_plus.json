@@ -1,0 +1,28 @@
+{
+  "adapter": "",
+  "date": "2026-12-08T18:01:47",
+  "failures": [],
+  "mode": "persist_check",
+  "pass": true,
+  "player_carried": "{ &\"fibra\": 3, &\"pedra\": 4, &\"tora\": 9 }",
+  "ram_static_peak_mb": 132.5,
+  "renderer": "forward_plus",
+  "resolution": "(64.0, 64.0)",
+  "spikes_over_40ms": [],
+  "streamer": {
+    "builds": 112,
+    "frame_work_ms": 0.011,
+    "last_build_ms": 6.862,
+    "loading": 0,
+    "max_build_ms": 66.785,
+    "max_data_get_ms": 0.691,
+    "max_frame_work_ms": 6.591,
+    "max_scan_ms": 0.662,
+    "max_unload_ms": 0.0,
+    "queue": 0,
+    "unloads": 0
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 25,
+  "vram_peak_mb": 0.0
+}

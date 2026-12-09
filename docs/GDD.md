@@ -56,6 +56,15 @@ Por materiais, ferramentas, regiões, aprendizado, locais especiais, melhoria da
 ## Direção de arte
 Realismo estilizado: composição, luz, silhueta, materiais, vegetação variada, distância, neblina, som. Low/mid-poly otimizado, materiais reutilizáveis, LOD. Luz natural, fogueira, noites escuras.
 
+## Mecânicas inspiradas (adicionadas em 08/12/2026)
+A pedido do usuário. Detalhes e fontes em `MECANICAS_INSPIRADAS.md`.
+- Descobertas e bússola discreta, mirantes.
+- Ofícios que melhoram com o uso. Sem nível geral, e o mundo não escala com o jogador.
+- Bilhetes e diários que contam histórias e ensinam receitas.
+- Fome tira fôlego, não vida; a cama descansa melhor que o chão.
+- Provar ingredientes para descobrir efeitos; caderno de campo.
+- Caça com furtividade e vento; objetos soltos para decorar; ferramentas melhoradas na bancada; esperar o tempo passar.
+
 ## MVP
 1 personagem · 1 região grande · 2 biomas · 2 espécies · 10 recursos · 4 ferramentas · 8 receitas · 8 peças · bancada · fogueira · 3 climas · 5 atributos · dia e noite · save/load.
 

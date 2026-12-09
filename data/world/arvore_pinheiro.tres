@@ -1,44 +1,27 @@
 [gd_resource type="Resource" script_class="WorldObjectType" format=3]
 
 [ext_resource type="Script" path="res://scripts/world_streaming/world_object_type.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat"]
-albedo_color = Color(0.13, 0.27, 0.16, 1)
-roughness = 0.95
-
-[sub_resource type="CylinderMesh" id="near"]
-material = SubResource("mat")
-top_radius = 0.05
-bottom_radius = 2.4
-height = 12.0
-radial_segments = 24
-rings = 12
-
-[sub_resource type="CylinderMesh" id="far"]
-material = SubResource("mat")
-top_radius = 0.05
-bottom_radius = 2.4
-height = 12.0
-radial_segments = 6
-rings = 1
-cap_top = false
-cap_bottom = false
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pinheiro_perto.res" id="2"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pinheiro_longe.res" id="3"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pinheiro_distante.res" id="4"]
 
 [resource]
 script = ExtResource("1")
 type_id = 0
-display_name = "Pinheiro (provisorio)"
-mesh_near = SubResource("near")
-mesh_far = SubResource("far")
-mesh_offset_y = 6.0
-near_end = 120.0
-far_end = 640.0
+display_name = "Pinheiro"
+mesh_near = ExtResource("2")
+mesh_far = ExtResource("3")
+mesh_offset_y = 0.0
+near_end = 130.0
+far_end = 700.0
 cast_shadows_near = true
 cast_shadows_far = false
 visible_distant = true
+mesh_distant = ExtResource("4")
+distant_keep = 0.5
 has_collision = true
 blocks_movement = true
-collision_radius = 0.6
+collision_radius = 0.45
 collision_height = 4.0
 interaction = 1
 becomes_type = 3

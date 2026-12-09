@@ -8,8 +8,9 @@ const SIZE := 256
 
 
 static func apply(terrain: Terrain3D) -> void:
-	var grass := await _texture_asset("Grama", Color.from_hsv(0.26, 0.45, 0.30), Color.from_hsv(0.24, 0.50, 0.42), 0.05, 1.0)
-	var rock := await _texture_asset("Rocha", Color.from_hsv(0.08, 0.12, 0.30), Color.from_hsv(0.08, 0.10, 0.45), 0.07, 0.3)
+	# Tons quase neutros: a cor de cada bioma vem do mapa de cores gravado pelo baker.
+	var grass := await _texture_asset("Grama", Color.from_hsv(0.22, 0.14, 0.62), Color.from_hsv(0.20, 0.12, 0.85), 0.05, 1.0)
+	var rock := await _texture_asset("Rocha", Color.from_hsv(0.08, 0.06, 0.50), Color.from_hsv(0.08, 0.05, 0.72), 0.07, 0.3)
 	terrain.material.world_background = Terrain3DMaterial.NONE
 	terrain.material.auto_shader_enabled = true
 	terrain.material.set_shader_param("auto_slope", 1.5)

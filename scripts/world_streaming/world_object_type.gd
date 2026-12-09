@@ -19,6 +19,10 @@ enum Interaction { NONE, CUT, PICK_UP }
 @export var cast_shadows_far: bool = false
 ## Aparece nas celulas distantes (nivel FAR), com mesh_far e sem sombra. So arvores.
 @export var visible_distant: bool = false
+## Malha das celulas distantes (alem de ~700 m). Vazia = usa mesh_far.
+@export var mesh_distant: Mesh
+## Fracao dos objetos que aparece nas celulas distantes (o resto some na neblina).
+@export_range(0.05, 1.0) var distant_keep: float = 0.5
 @export_group("Colisao")
 @export var has_collision: bool = true
 ## Se falso, a mira acerta mas o jogador atravessa (arbustos).

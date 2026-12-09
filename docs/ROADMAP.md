@@ -37,7 +37,7 @@ Se o portão falhar: ajustar (vertex_spacing, densidade, distâncias, renderizad
 ## Fase 1 — Personagem e controle
 Movimento completo (andar, correr, agachar, pular, rampas, degraus), câmera em primeira pessoa confortável, opções de balanço de câmera, sons de passo por superfície (placeholder). Portão: andar 10 minutos sem desconforto nem travamento em quina.
 
-**Estado em 08/12/2026: construída, falta o teste humano.**
+**PORTÃO APROVADO EM 08/12/2026** (o usuário testou e mandou seguir).
 - [x] Andar 4 m/s, correr 7, agachado 2, com aceleração (sem arranque seco)
 - [x] Pulo de 1,1 m com tolerância de borda (0,12 s) e pulo antecipado (0,12 s)
 - [x] Agachar (C, ou Ctrl fora do navegador); não levanta embaixo de teto
@@ -46,34 +46,41 @@ Movimento completo (andar, correr, agachar, pular, rampas, degraus), câmera em 
 - [x] Menu de pausa (Esc) com sensibilidade, FOV, balanço, volume, inverter, agachar/correr alternando
 - [x] Passos por superfície (grama, rocha, madeira) com sons provisórios gerados por código
 - [x] Teste automático `--bench=movimento`: 14 de 14
-- [ ] Teste humano de 10 minutos (usuário)
+- [x] Teste humano (usuário, 08/12)
 
 ## Fase 2 — Mapa-mestre e primeira região de verdade
 Imagens do mapa-mestre (relevo, biomas, rios, trilhas, pontos de interesse) para os 26 km²; produção real da região inicial (floresta temperada + campo). Portão: uma caminhada de 15 minutos na região inicial com pelo menos 3 descobertas.
++ Descobertas e bússola discreta, mirantes (`MECANICAS_INSPIRADAS.md` itens 1 e 2).
 
 ## Fase 3 — Interação e coleta
 Mira, prompt de interação, coleta de galhos, pedras, fibras, frutas; derrubar árvore com toco; regeneração fora da vista.
++ Ofícios por uso (Lenhador, Coletor) e leitura de bilhetes (itens 3 e 4).
 
 ## Fase 4 — Inventário
 Slots, pilhas, peso com penalidade gradual (nunca "não anda"), baús, transferência rápida, ordenar, filtrar, buscar, "depositar iguais".
 
 ## Fase 5 — Sobrevivência
 Saúde, fome, sede, energia, temperatura; HUD que explica a causa de cada perda; descanso/sono.
++ Fome reduz fôlego, cama melhor que chão, esperar (itens 5 e 10).
 
 ## Fase 6 — Crafting
 Receitas como dados, bancada, mostrar o que falta, fabricar puxando de baús próximos.
++ Melhorar ferramentas na bancada; provar ingredientes e caderno de campo (itens 9 e 6).
 
 ## Fase 7 — Construção
 Prévia, rotação, encaixe opcional, custo visível antes de colocar, desmontar devolvendo material, persistência por célula.
++ Objetos soltos e decoração (item 8).
 
 ## Fase 8 — Clima e tempo
 Ciclo de dia, sol, noite, chuva, neblina, vento, temperatura ambiente, abrigo.
 
 ## Fase 9 — Animais
 Coelho, veado, lobo; população virtual; IA por distância; caça.
++ Furtividade com indicador de percepção e vento (item 7).
 
 ## Fase 10 — Fogueira e alimentação
 Combustível, calor, cozinhar, ferver água, luz.
++ Pratos com efeitos, combinando ingredientes (item 6).
 
 ## Fase 11 — Save avançado
 Migrações, recuperação de arquivo corrompido, autosave, slots.

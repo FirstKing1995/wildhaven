@@ -90,6 +90,7 @@ func _build() -> void:
 	_slider(box, "Volume", &"volume", 0.0, 1.0, 0.05)
 	_check(box, "Efeitos de camera (aterrissar, correr)", &"camera_effects")
 	_check(box, "Inverter olhar vertical", &"invert_y")
+	_check(box, "Mostrar bussola", &"show_compass")
 	_check(box, "Agachar: apertar uma vez (em vez de segurar)", &"crouch_toggle")
 	_check(box, "Correr: apertar uma vez (em vez de segurar)", &"run_toggle")
 

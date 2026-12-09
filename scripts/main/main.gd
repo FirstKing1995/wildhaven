@@ -1,19 +1,20 @@
 extends Node3D
-## Cena da Prova de Arquitetura (Fase 0): terreno 2 x 2 km, 64 celulas,
-## jogador provisorio, save e testes automaticos.
+## Cena principal: mundo de 5 x 5 km (Fase 2), agua, pontos de interesse,
+## jogador, save e testes automaticos.
 ##
 ## Argumentos (depois de "--"):
 ##   --terrain-dir=res://world/terrain/data_full   usa o terreno de 25 regioes
 ##   --bench=rota | persist | persist_check        roda um teste e fecha
 ##   --novo                                        ignora o save existente
 
-const START := Vector3(640.0, 0.0, 640.0)
 const AUTOSAVE_SECONDS := 120.0
 
 @onready var terrain: Terrain3D = $Terrain3D
 @onready var streamer: WorldStreamer = $Mundo
 @onready var player: Player = $Jogador
 
+var map: Dictionary = {}
+var pois: PoiManager
 var _autosave := AUTOSAVE_SECONDS
 var _ready_to_play := false
 
@@ -33,6 +34,16 @@ func _ready() -> void:
 
 	player.set_physics_process(false)
 	await TerrainLook.apply(terrain)
+	map = MasterMap.load_json()
+	var water := WaterBuilder.new()
+	water.name = "Agua"
+	add_child(water)
+	water.build(map)
+	pois = PoiManager.new()
+	pois.name = "Lugares"
+	pois.player = player
+	add_child(pois)
+	pois.build(map, ground_height)
 
 	var bench := ""
 	for a in args:
@@ -43,11 +54,14 @@ func _ready() -> void:
 	var fresh := args.has("--novo") or bench == "rota" or bench == "persist"
 	if fresh:
 		_delete_save_for_tests(bench)
+	var loaded := false
 	if not fresh and SaveManager.has_save():
-		SaveManager.load_game()
-	else:
-		player.global_position = START
-		player.rotation.y = deg_to_rad(-45.0)
+		var info := SaveManager.load_game()
+		loaded = info.ok
+		if not info.ok:
+			push_warning("Save nao carregado (%s): comecando um jogo novo." % info.get("reason", "?"))
+	if not loaded:
+		_new_game()
 	_put_on_ground()
 	streamer.force_load_now()
 	player.set_physics_process(true)
@@ -57,17 +71,40 @@ func _ready() -> void:
 	for k in 30:
 		await get_tree().process_frame
 	loading.queue_free()
+	var hud := ExplorationHud.new()
+	hud.name = "Exploracao"
+	hud.player = player
+	hud.manager = pois
+	add_child(hud)
 	var pause := PauseMenu.new()
 	pause.name = "Pausa"
 	pause.enabled = bench == ""
 	add_child(pause)
 
-	if bench != "":
+	if bench == "diag":
+		var d: Node = load("res://tests/tools/diag.gd").new()
+		d.main = self
+		add_child(d)
+		d.run()
+	elif bench != "":
 		var runner := BenchmarkRunner.new()
 		runner.name = "Benchmark"
 		runner.mode = bench
 		runner.main = self
 		add_child(runner)
+
+
+## Jogo novo: no ponto de partida do mapa-mestre, olhando para o norte (para o lago).
+func _new_game() -> void:
+	var start: Array = map.get("inicio", [2560.0, 4520.0])
+	player.global_position = Vector3(start[0], 0.0, start[1])
+	player.rotation.y = 0.0
+	pois.load_state({})
+
+
+func start_position() -> Vector3:
+	var start: Array = map.get("inicio", [2560.0, 4520.0])
+	return Vector3(start[0], 0.0, start[1])
 
 
 func _show_loading() -> CanvasLayer:

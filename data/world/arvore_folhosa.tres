@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="WorldObjectType" format=3]
+
+[ext_resource type="Script" path="res://scripts/world_streaming/world_object_type.gd" id="1"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/folhosa_perto.res" id="2"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/folhosa_longe.res" id="3"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/folhosa_distante.res" id="4"]
+
+[resource]
+script = ExtResource("1")
+type_id = 4
+display_name = "Arvore"
+mesh_near = ExtResource("2")
+mesh_far = ExtResource("3")
+mesh_offset_y = 0.0
+near_end = 130.0
+far_end = 700.0
+cast_shadows_near = true
+cast_shadows_far = false
+visible_distant = true
+mesh_distant = ExtResource("4")
+distant_keep = 0.5
+has_collision = true
+blocks_movement = true
+collision_radius = 0.5
+collision_height = 4.5
+interaction = 1
+becomes_type = 3
+yield_item = &"tora"
+yield_amount = 3

@@ -6,8 +6,8 @@ extends Node
 ##   meta.json, player.json, world.json, cells/c_X_Y.json
 ## user://saves/slot_1_bak/   copia do save anterior
 
-const SAVE_VERSION := 1
-const GAME_VERSION := "0.0.1-fase0"
+const SAVE_VERSION := 2
+const GAME_VERSION := "0.2.0-fase2"
 
 var slot_name: String = "slot_1"
 var play_seconds: float = 0.0
@@ -47,7 +47,10 @@ func save_game(full: bool = false) -> Dictionary:
 	}
 	ok = _write_json(dir.path_join("meta.json"), meta) and ok
 	ok = _write_json(dir.path_join("player.json"), _player_state()) and ok
-	ok = _write_json(dir.path_join("world.json"), {"next_uid": WorldState.next_uid}) and ok
+	var world := {"next_uid": WorldState.next_uid}
+	for n in get_tree().get_nodes_in_group(&"persist_world"):
+		world[n.persist_key()] = n.save_state()
+	ok = _write_json(dir.path_join("world.json"), world) and ok
 
 	var cells: Array = WorldState.all_cells_with_delta() if full else WorldState.dirty_cells()
 	for cell: Vector2i in cells:
@@ -83,7 +86,10 @@ func _load_from(dir: String) -> Dictionary:
 	var version := int(meta.get("save_version", 0))
 	if version > SAVE_VERSION:
 		return {"ok": false, "reason": "save de uma versao mais nova do jogo"}
-	# Migracoes futuras: if version < 2: _migrate_1_to_2(...)
+	# Versao 1 = mundo de teste das Fases 0 e 1: os objetos mudaram de lugar e de id na Fase 2.
+	# Nao ha o que migrar; o jogo comeca de novo (avisado no CHANGELOG).
+	if version < 2:
+		return {"ok": false, "reason": "save do mundo de teste (Fases 0 e 1)"}
 	var player: Variant = _read_json(dir.path_join("player.json"))
 	var world: Variant = _read_json(dir.path_join("world.json"))
 	if not player is Dictionary or not world is Dictionary:
@@ -104,6 +110,8 @@ func _load_from(dir: String) -> Dictionary:
 	play_seconds = float(meta.get("play_seconds", 0.0))
 	for p in get_tree().get_nodes_in_group(&"persist_player"):
 		p.load_state(player)
+	for n in get_tree().get_nodes_in_group(&"persist_world"):
+		n.load_state(world.get(n.persist_key(), {}))
 	return {"ok": true, "cells": count, "save_version": version}
 
 

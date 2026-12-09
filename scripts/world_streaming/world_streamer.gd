@@ -14,8 +14,8 @@ signal initial_load_finished
 @export var visual_enter: float = 448.0
 @export var visual_exit: float = 512.0
 ## Floresta distante (so arvores simples). 0 desliga.
-@export var far_enter: float = 2000.0
-@export var far_exit: float = 2200.0
+@export var far_enter: float = 1500.0
+@export var far_exit: float = 1650.0
 @export var frame_budget_ms: float = 2.0
 @export var interact_reach: float = 4.0
 

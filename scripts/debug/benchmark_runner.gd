@@ -8,7 +8,7 @@ extends Node
 ##   foto          tira uma captura de tela do ponto inicial e fecha
 
 const OUT_DIR := "res://benchmarks/"
-const PROBE_CELL := Vector2i(2, 2)
+const PROBE_CELL := Vector2i(10, 16)   # floresta perto do inicio
 const FLY_SPEED := 60.0
 const ROUND_TRIPS := 10
 
@@ -70,6 +70,8 @@ func _run() -> void:
 			result.merge(await _persist())
 		"persist_check":
 			result.merge(await _persist_check())
+		"descobertas":
+			result.merge(await _discoveries())
 		"movimento":
 			result.merge(await MovementTest.new().run(self, _player))
 		"foto":
@@ -197,13 +199,15 @@ func _persist_check() -> Dictionary:
 
 ## Corta 3 arvores, pega 2 pedras e 1 arbusto, coloca 2 caixas.
 func _make_changes(rt: CellRuntime) -> Dictionary:
-	var want := {0: 3, 1: 2, 2: 1}
+	var want := {"corte": 3, 1: 2, 2: 1}
 	var changed := {}   # id -> tipo esperado (-1 = removido)
 	for i in rt.data.count():
 		var t := rt.current_type(i)
-		if want.get(t, 0) <= 0:
+		var cut := WorldObjectRegistry.get_type(t).interaction == WorldObjectType.Interaction.CUT
+		var key: Variant = "corte" if cut else t
+		if want.get(key, 0) <= 0:
 			continue
-		want[t] -= 1
+		want[key] -= 1
 		var id := WorldGrid.object_id(rt.cell, i)
 		var gained := _streamer.interact({"kind": "object", "id": id, "type": t})
 		if gained.has("item"):
@@ -248,6 +252,57 @@ func _verify(expected: Dictionary) -> Array:
 		if not rt.is_placed_spawned(int(uid)):
 			errs.append("caixa %d sumiu" % int(uid))
 	return errs
+
+
+# --- Descobertas (Fase 2) ---
+
+## Visita 4 lugares perto do inicio (o ultimo e um mirante), confere descoberta,
+## revelacao e save. Com janela, fotografa cada um dos 12 lugares.
+func _discoveries() -> Dictionary:
+	var pm: PoiManager = main.pois
+	var failures: Array = []
+	var shots := DisplayServer.get_name() != "headless"
+	if shots:
+		for poi in pm.pois:
+			await _photo_poi(poi)
+	pm.load_state({})
+	for id in ["acampamento", "rocha_partida", "cabana", "pedra_alta"]:
+		var poi := pm.get_poi(id)
+		await _go_to(Vector3(poi.x, 0, poi.z + float(poi.raio) * 0.5))
+		await _wait_seconds(0.6)
+		if not pm.found.has(id):
+			failures.append("nao descobriu " + id)
+	var revealed := pm.known.size() - pm.found.size()
+	if revealed < 1:
+		failures.append("mirante nao revelou nenhum lugar")
+	var info := SaveManager.save_game()
+	var world: Variant = JSON.parse_string(FileAccess.get_file_as_string(SaveManager.slot_dir().path_join("world.json")))
+	var saved: Array = world.get("exploracao", {}).get("descobertos", []) if world is Dictionary else []
+	if saved.size() != 4:
+		failures.append("save guardou %d descobertas" % saved.size())
+	# Distancia a pe do inicio ate cada um dos 4 primeiros lugares.
+	var start: Vector3 = main.start_position()
+	var dist := {}
+	for id in ["acampamento", "rocha_partida", "cabana", "pedra_alta"]:
+		var poi := pm.get_poi(id)
+		dist[id] = int(Vector2(poi.x, poi.z).distance_to(Vector2(start.x, start.z)))
+	return {"pass": failures.is_empty(), "failures": failures, "descobertos": pm.found.keys(),
+		"avistados_pelo_mirante": revealed, "distancia_do_inicio_m": dist, "save_ok": info.ok}
+
+
+func _photo_poi(poi: Dictionary) -> void:
+	var r: float = poi.raio
+	var c := Vector3(poi.x, 0, poi.z)
+	var from := c + Vector3(r * 0.9 + 14.0, 0, r * 0.9 + 14.0)
+	await _go_to(from)
+	_player.global_position.y = main.ground_height(_player.global_position) + 0.1
+	var target := Vector3(c.x, _player.global_position.y, c.z)
+	_player.look_at(target, Vector3.UP)
+	_player.head.rotation.x = deg_to_rad(-4.0)
+	await _settle()
+	await _wait_seconds(0.5)
+	_screenshot("lugar_" + String(poi.id))
+	_player.head.rotation.x = 0.0
 
 
 # --- Utilidades ---

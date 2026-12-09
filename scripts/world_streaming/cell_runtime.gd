@@ -98,14 +98,18 @@ func _build_distant() -> void:
 		var ot := WorldObjectRegistry.get_type(t)
 		if ot == null or not ot.visible_distant:
 			continue
-		var s := data.scales[i]
+		# Mantem so uma parte, sempre a mesma (sorteio fixo pelo indice), um pouco maior.
+		if float((i * 2654435761) % 1000) / 1000.0 >= ot.distant_keep:
+			continue
+		var s := data.scales[i] * 1.12
 		if not by_type.has(t):
 			by_type[t] = []
 		by_type[t].append(Transform3D(Basis(Vector3.UP, data.yaws[i]).scaled(Vector3(s, s, s)),
 			data.positions[i] + Vector3(0.0, ot.mesh_offset_y * s, 0.0)))
 	var nodes: Array = []
 	for t: int in by_type:
-		nodes.append(_make_mmi(WorldObjectRegistry.get_type(t).mesh_far, by_type[t], 0.0, 0.0, false))
+		var ot := WorldObjectRegistry.get_type(t)
+		nodes.append(_make_mmi(ot.mesh_distant if ot.mesh_distant else ot.mesh_far, by_type[t], 0.0, 0.0, false))
 	_chunk_nodes[-1] = nodes
 
 

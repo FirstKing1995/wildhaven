@@ -1,40 +1,25 @@
 [gd_resource type="Resource" script_class="WorldObjectType" format=3]
 
 [ext_resource type="Script" path="res://scripts/world_streaming/world_object_type.gd" id="1"]
-
-[sub_resource type="StandardMaterial3D" id="mat"]
-albedo_color = Color(0.45, 0.44, 0.42, 1)
-roughness = 1.0
-
-[sub_resource type="SphereMesh" id="near"]
-material = SubResource("mat")
-radius = 0.7
-height = 0.9
-radial_segments = 16
-rings = 8
-
-[sub_resource type="SphereMesh" id="far"]
-material = SubResource("mat")
-radius = 0.7
-height = 0.9
-radial_segments = 6
-rings = 3
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pedra_perto.res" id="2"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pedra_longe.res" id="3"]
 
 [resource]
 script = ExtResource("1")
 type_id = 1
-display_name = "Pedra (provisoria)"
-mesh_near = SubResource("near")
-mesh_far = SubResource("far")
-mesh_offset_y = 0.2
+display_name = "Pedra"
+mesh_near = ExtResource("2")
+mesh_far = ExtResource("3")
+mesh_offset_y = 0.0
 near_end = 80.0
-far_end = 300.0
+far_end = 320.0
 cast_shadows_near = true
 cast_shadows_far = false
+visible_distant = false
 has_collision = true
 blocks_movement = true
 collision_radius = 0.6
-collision_height = 1.2
+collision_height = 1.0
 interaction = 2
 becomes_type = -1
 yield_item = &"pedra"
