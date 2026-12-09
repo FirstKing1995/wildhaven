@@ -51,6 +51,9 @@ Movimento completo (andar, correr, agachar, pular, rampas, degraus), câmera em 
 ## Fase 2 — Mapa-mestre e primeira região de verdade
 Imagens do mapa-mestre (relevo, biomas, rios, trilhas, pontos de interesse) para os 26 km²; produção real da região inicial (floresta temperada + campo). Portão: uma caminhada de 15 minutos na região inicial com pelo menos 3 descobertas.
 + Descobertas e bússola discreta, mirantes (`MECANICAS_INSPIRADAS.md` itens 1 e 2).
++ Visual novo (08/12): pacote CC0 de natureza, impostores, folhagem com vento, grama em tufos, luz e neblina, qualidade gráfica Baixo–Ultra (`DIRECAO_DE_ARTE.md`).
+
+Situação em 08/12/2026: mapa 5 × 5 km com lagos, rios, cachoeira, trilhas e 12 lugares; descobertas, mirantes e bússola funcionando (teste `descobertas` 4/4). Falta: caminhada humana de 15 minutos (portão), peças únicas por IA (cabana, torre, acampamento) e a versão Windows publicada.
 
 ## Fase 3 — Interação e coleta
 Mira, prompt de interação, coleta de galhos, pedras, fibras, frutas; derrubar árvore com toco; regeneração fora da vista.

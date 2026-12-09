@@ -30,7 +30,18 @@ func _ready() -> void:
 	terrain.add_to_group(&"terreno")
 	terrain.clipmap_target = player
 	terrain.collision_target = player
-	$Sol.rotation_degrees = Vector3(-48.0, 35.0, 0.0)
+	$Sol.rotation_degrees = Vector3(-34.0, 35.0, 0.0)
+	var gq := GraphicsQuality.new()
+	gq.name = "Qualidade"
+	gq.sun = $Sol
+	gq.env = $Ambiente.environment
+	gq.streamer = $Mundo
+	add_child(gq)
+	var grass := GrassField.new()
+	grass.name = "Grama"
+	grass.terrain = terrain
+	grass.target = player
+	add_child(grass)
 
 	player.set_physics_process(false)
 	await TerrainLook.apply(terrain)

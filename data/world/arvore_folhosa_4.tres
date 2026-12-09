@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="WorldObjectType" format=3]
+
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_folhosa_4_distante.res" id="1_skrp4"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_folhosa_4_longe.res" id="2_qnnr6"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_folhosa_4_medio.res" id="3_6vlym"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_folhosa_4_perto.res" id="4_v3o8m"]
+[ext_resource type="Script" path="res://scripts/world_streaming/world_object_type.gd" id="5_u4frs"]
+
+[resource]
+script = ExtResource("5_u4frs")
+type_id = 12
+display_name = "Arvore"
+mesh_near = ExtResource("4_v3o8m")
+mesh_far = ExtResource("2_qnnr6")
+near_end = 45.0
+far_end = 1000.0
+mesh_mid = ExtResource("3_6vlym")
+mid_end = 130.0
+visible_distant = true
+mesh_distant = ExtResource("1_skrp4")
+distant_keep = 0.8
+collision_height = 4.5
+interaction = 1
+becomes_type = 3
+yield_item = &"tora"
+yield_amount = 3

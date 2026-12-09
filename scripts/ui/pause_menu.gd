@@ -84,6 +84,7 @@ func _build() -> void:
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(title)
 
+	_quality(box)
 	_slider(box, "Sensibilidade do mouse", &"mouse_sensitivity", 0.2, 3.0, 0.05)
 	_slider(box, "Campo de visao (graus)", &"fov", 60.0, 100.0, 1.0)
 	_slider(box, "Balanco da cabeca", &"head_bob", 0.0, 1.0, 0.05)
@@ -125,6 +126,21 @@ func _slider(parent: Control, text: String, option: StringName, lo: float, hi: f
 		label.text = "%s: %s" % [text, _fmt(v)]
 		GameSettings.set_option(option, v))
 	parent.add_child(s)
+
+
+func _quality(parent: Control) -> void:
+	var row := HBoxContainer.new()
+	var label := Label.new()
+	label.text = "Qualidade grafica"
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(label)
+	var opt := OptionButton.new()
+	for n: String in GameSettings.QUALITY_NAMES:
+		opt.add_item(n)
+	opt.selected = GameSettings.quality
+	opt.item_selected.connect(func(i: int): GameSettings.set_option(&"quality", i))
+	row.add_child(opt)
+	parent.add_child(row)
 
 
 func _check(parent: Control, text: String, option: StringName) -> void:

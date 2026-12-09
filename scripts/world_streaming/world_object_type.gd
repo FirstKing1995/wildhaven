@@ -15,6 +15,10 @@ enum Interaction { NONE, CUT, PICK_UP }
 ## Ate esta distancia usa mesh_near; depois mesh_far ate far_end.
 @export var near_end: float = 120.0
 @export var far_end: float = 640.0
+## Malha intermediaria (opcional): entre near_end e mid_end, antes do mesh_far.
+@export var mesh_mid: Mesh
+@export var mid_end: float = 0.0
+@export var cast_shadows_mid: bool = true
 @export var cast_shadows_near: bool = true
 @export var cast_shadows_far: bool = false
 ## Aparece nas celulas distantes (nivel FAR), com mesh_far e sem sombra. So arvores.

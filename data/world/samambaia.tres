@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WorldObjectType" format=3]
+
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/samambaia_longe.res" id="1_j7d3m"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/samambaia_perto.res" id="2_xk7aw"]
+[ext_resource type="Script" path="res://scripts/world_streaming/world_object_type.gd" id="3_yqmwd"]
+
+[resource]
+script = ExtResource("3_yqmwd")
+type_id = 16
+display_name = "Samambaia"
+mesh_near = ExtResource("2_xk7aw")
+mesh_far = ExtResource("1_j7d3m")
+near_end = 50.0
+far_end = 120.0
+cast_shadows_near = false
+has_collision = false
+blocks_movement = false
+collision_radius = 0.8
+collision_height = 1.4
+interaction = 2
+yield_item = &"fibra"
+yield_amount = 3

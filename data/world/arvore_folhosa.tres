@@ -1,27 +1,24 @@
 [gd_resource type="Resource" script_class="WorldObjectType" format=3]
 
 [ext_resource type="Script" path="res://scripts/world_streaming/world_object_type.gd" id="1"]
-[ext_resource type="ArrayMesh" path="res://data/world/modelos/folhosa_perto.res" id="2"]
-[ext_resource type="ArrayMesh" path="res://data/world/modelos/folhosa_longe.res" id="3"]
-[ext_resource type="ArrayMesh" path="res://data/world/modelos/folhosa_distante.res" id="4"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_folhosa_distante.res" id="1_3k2st"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_folhosa_longe.res" id="2_yjsrs"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_folhosa_perto.res" id="3_djc6a"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_folhosa_medio.res" id="3_yjsrs"]
 
 [resource]
 script = ExtResource("1")
 type_id = 4
 display_name = "Arvore"
-mesh_near = ExtResource("2")
-mesh_far = ExtResource("3")
-mesh_offset_y = 0.0
-near_end = 130.0
-far_end = 700.0
-cast_shadows_near = true
-cast_shadows_far = false
+mesh_near = ExtResource("3_djc6a")
+mesh_far = ExtResource("2_yjsrs")
+near_end = 45.0
+far_end = 1000.0
+mesh_mid = ExtResource("3_yjsrs")
+mid_end = 130.0
 visible_distant = true
-mesh_distant = ExtResource("4")
-distant_keep = 0.5
-has_collision = true
-blocks_movement = true
-collision_radius = 0.5
+mesh_distant = ExtResource("1_3k2st")
+distant_keep = 0.8
 collision_height = 4.5
 interaction = 1
 becomes_type = 3

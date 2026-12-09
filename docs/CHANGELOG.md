@@ -1,5 +1,16 @@
 # WILDHAVEN — Changelog
 
+## 08/12/2026 (noite) — Fase 2: visual novo (bonito acima de leve)
+- Direção nova do usuário: o jogo é instalado e pode ser pesado. Direção de arte em `DIRECAO_DE_ARTE.md` (a partir de 4 referências).
+- Pacote CC0 **Stylized Nature MegaKit** (Quaternius) em `assets/terceiros/quaternius_nature`: 4 pinheiros, 4 folhosas, 3 pedras, 2 arbustos e samambaia.
+- `tools/importar_pacote.gd` (roda com janela): junta as partes, ajusta altura, gera 4 níveis de detalhe (perto, médio, impostor de 4 triângulos, distante) e grava os `.tres` (variantes com type_id 7–16).
+- Impostor: a árvore é fotografada de frente e de lado e vira dois planos cruzados para longe.
+- Shader `shaders/folhagem.gdshader`: vento, topo mais claro, luz atravessando a folha.
+- Céu, sol mais baixo e quente, neblina azul-esverdeada, brilho, oclusão de ambiente, saturação.
+- Qualidade gráfica Baixo/Médio/Alto/Ultra no menu (Esc): sombras, efeitos, MSAA e distância de detalhe. Teste: `--qualidade=N`.
+- Mundo regerado: variantes escolhidas pela posição + samambaias (324 mil objetos).
+- `--bench=foto` agora tira 4 vistas (início, folhosas, pinheiros, lago).
+
 ## 08/12/2026 — Fase 1: personagem e controle
 - Jogador dividido em quatro scripts: corpo (`player.gd`), câmera (`player_camera.gd`), mira e coleta (`player_interaction.gd`) e passos (`footsteps.gd`).
 - Origem do jogador agora fica nos pés; saves da Fase 0 são convertidos ao carregar.

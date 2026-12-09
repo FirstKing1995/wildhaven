@@ -17,10 +17,24 @@ var crouch_toggle: bool = false          # falso = segurar
 var run_toggle: bool = false             # falso = segurar
 var volume: float = 0.8
 var show_compass: bool = true
+## Qualidade grafica: 0 Baixo, 1 Medio, 2 Alto, 3 Ultra.
+var quality: int = 1
+
+const QUALITY_NAMES := ["Baixo", "Medio", "Alto", "Ultra"]
+## Quanto da distancia de detalhe completo de cada objeto vale em cada qualidade.
+const DETAIL_SCALE := [0.45, 0.7, 1.0, 1.5]
 
 
 func _ready() -> void:
 	load_settings()
+	# Testes podem forcar a qualidade sem mexer no arquivo do jogador: --qualidade=1
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--qualidade="):
+			quality = clampi(int(a.get_slice("=", 1)), 0, 3)
+
+
+func detail_scale() -> float:
+	return DETAIL_SCALE[quality]
 
 
 func load_settings() -> void:
@@ -37,6 +51,7 @@ func load_settings() -> void:
 	camera_effects = cfg.get_value("camera", "efeitos", camera_effects)
 	volume = clampf(cfg.get_value("som", "volume", volume), 0.0, 1.0)
 	show_compass = cfg.get_value("tela", "bussola", show_compass)
+	quality = clampi(cfg.get_value("tela", "qualidade", quality), 0, 3)
 	_apply_volume()
 	changed.emit()
 
@@ -52,6 +67,7 @@ func save_settings() -> void:
 	cfg.set_value("camera", "efeitos", camera_effects)
 	cfg.set_value("som", "volume", volume)
 	cfg.set_value("tela", "bussola", show_compass)
+	cfg.set_value("tela", "qualidade", quality)
 	cfg.save(PATH)
 
 

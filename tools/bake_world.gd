@@ -28,6 +28,15 @@ const STUMP := 3
 const BROADLEAF := 4
 const BRANCH := 5
 const REED := 6
+const FERN := 16
+## Variantes de cada tipo (modelos diferentes do pacote CC0). Escolhidas pela posicao,
+## sem gastar sorteio, para nao mudar o resto do mundo.
+const VARIANTS := {
+	PINE: [0, 7, 8, 9],
+	BROADLEAF: [4, 10, 11, 12],
+	ROCK: [1, 13, 14],
+	BUSH: [2, 2, 15],
+}
 
 var mm := MasterMap.new()
 var h0 := PackedFloat32Array()        # relevo grosso 512 x 512
@@ -498,6 +507,7 @@ func _bake_cell(terrain: Terrain3D, cell: Vector2i) -> CellData:
 	_scatter(terrain, data, rng, origin, BUSH, 10.0, [0.10, 0.18, 0.08, 0.04, 0.20])
 	_scatter(terrain, data, rng, origin, BRANCH, 12.0, [0.02, 0.18, 0.14, 0.02, 0.06])
 	_scatter(terrain, data, rng, origin, REED, 5.0, [0.0, 0.0, 0.0, 0.0, 0.12])
+	_scatter(terrain, data, rng, origin, FERN, 6.0, [0.03, 0.30, 0.18, 0.0, 0.15])
 	return data
 
 
@@ -532,9 +542,13 @@ func _scatter(terrain: Terrain3D, data: CellData, rng: RandomNumberGenerator, or
 			if type_id in [PINE, BROADLEAF] and (h > 330.0 or slope > 0.7):
 				continue
 			# Galho, arbusto e junco ficavam "flutuando" em paredes de rocha.
-			if type_id in [BUSH, BRANCH, REED] and slope > 0.55:
+			if type_id in [BUSH, BRANCH, REED, FERN] and slope > 0.55:
 				continue
-			data.add(type_id, Vector3(x, h, z), yaw, scale)
+			var final_type := type_id
+			if VARIANTS.has(type_id):
+				var vs: Array = VARIANTS[type_id]
+				final_type = vs[absi(hash(Vector2i(int(x * 10.0), int(z * 10.0)))) % vs.size()]
+			data.add(final_type, Vector3(x, h, z), yaw, scale)
 
 
 func _slope(k: int) -> float:

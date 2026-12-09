@@ -96,3 +96,20 @@ Cena: cones de 12 m com 24 lados (≈ 600 triângulos, mais pesado que uma árvo
 | Voo | 45,1 | 32,7 | 0 |
 
 Igual à Fase 0: o jogador novo não pesou. `--bench=movimento`: 14 de 14 verificações.
+
+## 08/12/2026 (noite) — Fase 2, visual novo, R7 240, 720p, Forward+
+Árvores, pedras, arbustos e samambaias do pacote CC0 (4 níveis de detalhe, impostor de longe), folhagem com vento, grama em tufos, neblina, brilho e SSAO.
+Direção do usuário: **o jogo pode ser pesado** (instalado em PCs melhores). A R7 240 é a máquina mínima de teste.
+
+| Qualidade | Parado | Andando (média / 1% baixo) | Voo 60 m/s (média / quadros > 50 ms) | VRAM |
+|---|---|---|---|---|
+| Média, sem grama | 34,7 | 34,0 / 21,7 | 28,9 / 441 | 476 MB |
+| Alta, sem grama | 26,6 | 25,9 / 19,7 | 16,6 / 3.367 | 521 MB |
+| Média, com grama | 33,1 | 32,5 / 21,2 | 27,9 / 483 | 477 MB |
+| Alta, com grama e FXAA | 22,0 | 22,1 / 17,1 | 14,8 / 3.761 | 488 MB |
+
+Notas:
+- Antes dos impostores: 9 milhões de triângulos e 3–8 FPS. Com impostores e o nível intermediário: ~0,5 milhão.
+- O voo (ferramenta de teste, 60 m/s) monta muitas células por segundo; andando não há quadro acima de 50 ms na Média.
+- MSAA deixava blocos pretos na tela nesta placa: trocado por FXAA.
+- Qualidade padrão no primeiro uso: **Média** (o jogador sobe no menu Esc). Recomendação para a R7 240: Média. Alta e Ultra são para placas melhores (a medir quando houver outra máquina).

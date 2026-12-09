@@ -232,8 +232,13 @@ func _build_chunk(chunk: int) -> void:
 	for t: int in by_type:
 		var ot := WorldObjectRegistry.get_type(t)
 		if level == Level.FULL:
-			nodes.append(_make_mmi(ot.mesh_near, by_type[t], 0.0, ot.near_end, ot.cast_shadows_near))
-			nodes.append(_make_mmi(ot.mesh_far, by_type[t], ot.near_end, ot.far_end, ot.cast_shadows_far))
+			var near_end := ot.near_end * GameSettings.detail_scale()
+			nodes.append(_make_mmi(ot.mesh_near, by_type[t], 0.0, near_end, ot.cast_shadows_near))
+			var far_begin := near_end
+			if ot.mesh_mid != null and ot.mid_end > ot.near_end:
+				far_begin = ot.mid_end * GameSettings.detail_scale()
+				nodes.append(_make_mmi(ot.mesh_mid, by_type[t], near_end, far_begin, ot.cast_shadows_mid))
+			nodes.append(_make_mmi(ot.mesh_far, by_type[t], far_begin, ot.far_end, ot.cast_shadows_far))
 		else:
 			nodes.append(_make_mmi(ot.mesh_far, by_type[t], 0.0, ot.far_end, ot.cast_shadows_far))
 	_chunk_nodes[chunk] = nodes

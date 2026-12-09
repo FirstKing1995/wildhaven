@@ -1,26 +1,23 @@
 [gd_resource type="Resource" script_class="WorldObjectType" format=3]
 
 [ext_resource type="Script" path="res://scripts/world_streaming/world_object_type.gd" id="1"]
-[ext_resource type="ArrayMesh" path="res://data/world/modelos/pinheiro_perto.res" id="2"]
-[ext_resource type="ArrayMesh" path="res://data/world/modelos/pinheiro_longe.res" id="3"]
-[ext_resource type="ArrayMesh" path="res://data/world/modelos/pinheiro_distante.res" id="4"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_pinheiro_distante.res" id="1_0xhce"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_pinheiro_longe.res" id="2_one2a"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_pinheiro_perto.res" id="3_gdd2r"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_pinheiro_medio.res" id="3_one2a"]
 
 [resource]
 script = ExtResource("1")
-type_id = 0
 display_name = "Pinheiro"
-mesh_near = ExtResource("2")
-mesh_far = ExtResource("3")
-mesh_offset_y = 0.0
-near_end = 130.0
-far_end = 700.0
-cast_shadows_near = true
-cast_shadows_far = false
+mesh_near = ExtResource("3_gdd2r")
+mesh_far = ExtResource("2_one2a")
+near_end = 45.0
+far_end = 1000.0
+mesh_mid = ExtResource("3_one2a")
+mid_end = 130.0
 visible_distant = true
-mesh_distant = ExtResource("4")
-distant_keep = 0.5
-has_collision = true
-blocks_movement = true
+mesh_distant = ExtResource("1_0xhce")
+distant_keep = 0.8
 collision_radius = 0.45
 collision_height = 4.0
 interaction = 1

@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="WorldObjectType" format=3]
+
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_pinheiro_4_distante.res" id="1_32ls2"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_pinheiro_4_longe.res" id="2_6aiee"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_pinheiro_4_medio.res" id="3_k0oxb"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arvore_pinheiro_4_perto.res" id="4_dbw44"]
+[ext_resource type="Script" path="res://scripts/world_streaming/world_object_type.gd" id="5_qalex"]
+
+[resource]
+script = ExtResource("5_qalex")
+type_id = 9
+display_name = "Pinheiro"
+mesh_near = ExtResource("4_dbw44")
+mesh_far = ExtResource("2_6aiee")
+near_end = 45.0
+far_end = 1000.0
+mesh_mid = ExtResource("3_k0oxb")
+mid_end = 130.0
+visible_distant = true
+mesh_distant = ExtResource("1_32ls2")
+distant_keep = 0.8
+collision_radius = 0.45
+collision_height = 4.0
+interaction = 1
+becomes_type = 3
+yield_item = &"tora"
+yield_amount = 3

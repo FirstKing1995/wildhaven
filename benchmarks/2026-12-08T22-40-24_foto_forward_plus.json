@@ -1,0 +1,25 @@
+{
+  "adapter": "AMD Radeon R7 200 Series",
+  "date": "2026-12-08T22:40:22",
+  "mode": "foto",
+  "ram_static_peak_mb": 192.0,
+  "renderer": "forward_plus",
+  "resolution": "(1280.0, 720.0)",
+  "spikes_over_40ms": [],
+  "streamer": {
+    "builds": 94,
+    "frame_work_ms": 0.011,
+    "last_build_ms": 6.631,
+    "loading": 0,
+    "max_build_ms": 21.118,
+    "max_data_get_ms": 0.058,
+    "max_frame_work_ms": 0.662,
+    "max_scan_ms": 0.65,
+    "max_unload_ms": 0.0,
+    "queue": 0,
+    "unloads": 0
+  },
+  "terrain_dir": "res://world/terrain/data",
+  "terrain_regions": 25,
+  "vram_peak_mb": 448.8
+}

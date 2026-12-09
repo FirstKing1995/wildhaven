@@ -75,9 +75,19 @@ func _run() -> void:
 		"movimento":
 			result.merge(await MovementTest.new().run(self, _player))
 		"foto":
-			_ground(_player, 0.1)
-			await _wait_seconds(1.0)
-			_screenshot("foto")
+			# Varias vistas para conferir o visual: inicio, floresta de folhosas,
+			# pinheiros (oeste) e a margem do lago. [x, z, direcao em graus, inclinacao]
+			var vistas := [[2560.0, 4520.0, 0.0, -2.0, "inicio"], [2350.0, 3900.0, 40.0, -3.0, "folhosas"],
+				[1000.0, 3300.0, 120.0, -2.0, "pinheiros"], [2560.0, 3000.0, 0.0, -4.0, "lago"]]
+			for v: Array in vistas:
+				await _go_to(Vector3(v[0], 0.0, v[1]))
+				_player.global_position.y = main.ground_height(_player.global_position) + 0.1
+				_player.rotation.y = deg_to_rad(v[2])
+				_player.head.rotation.x = deg_to_rad(v[3])
+				await _settle()
+				await _wait_seconds(1.5)
+				_screenshot("foto_" + String(v[4]))
+			_player.head.rotation.x = 0.0
 			# Menu de pausa aberto, para conferir o layout.
 			var pause := PauseMenu.new()
 			main.add_child(pause)

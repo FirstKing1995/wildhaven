@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WorldObjectType" format=3]
+
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/pedra_3_longe.res" id="1_b7br8"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/pedra_3_perto.res" id="2_83bpr"]
+[ext_resource type="Script" path="res://scripts/world_streaming/world_object_type.gd" id="3_1r4ls"]
+
+[resource]
+script = ExtResource("3_1r4ls")
+type_id = 14
+display_name = "Pedra"
+mesh_near = ExtResource("2_83bpr")
+mesh_far = ExtResource("1_b7br8")
+near_end = 80.0
+far_end = 320.0
+collision_radius = 1.2996322
+collision_height = 2.3162827
+interaction = 2
+yield_item = &"pedra"
+yield_amount = 2

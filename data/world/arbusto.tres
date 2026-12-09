@@ -1,26 +1,21 @@
 [gd_resource type="Resource" script_class="WorldObjectType" format=3]
 
 [ext_resource type="Script" path="res://scripts/world_streaming/world_object_type.gd" id="1"]
-[ext_resource type="ArrayMesh" path="res://data/world/modelos/arbusto_perto.res" id="2"]
-[ext_resource type="ArrayMesh" path="res://data/world/modelos/arbusto_longe.res" id="3"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arbusto_longe.res" id="1_ffj7m"]
+[ext_resource type="ArrayMesh" path="res://data/world/modelos/pacote/arbusto_perto.res" id="2_vvn5e"]
 
 [resource]
 script = ExtResource("1")
 type_id = 2
 display_name = "Arbusto"
-mesh_near = ExtResource("2")
-mesh_far = ExtResource("3")
-mesh_offset_y = 0.0
+mesh_near = ExtResource("2_vvn5e")
+mesh_far = ExtResource("1_ffj7m")
 near_end = 80.0
 far_end = 260.0
 cast_shadows_near = false
-cast_shadows_far = false
-visible_distant = false
-has_collision = true
 blocks_movement = false
 collision_radius = 0.8
 collision_height = 1.4
 interaction = 2
-becomes_type = -1
 yield_item = &"fibra"
 yield_amount = 3
